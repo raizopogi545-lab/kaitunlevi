@@ -1,31 +1,3 @@
-pcall(function()
-    if typeof(setfpscap) == "function" then
-        pcall(setfpscap, 60)
-    elseif typeof(syn) == "table" and typeof(syn.setfpscap) == "function" then
-        pcall(syn.setfpscap, 60)
-    elseif typeof(krnl) == "table" and typeof(krnl.setfpscap) == "function" then
-        pcall(krnl.setfpscap, 60)
-    elseif typeof(fluxus) == "table" and typeof(fluxus.setfpscap) == "function" then
-        pcall(fluxus.setfpscap, 60)
-    elseif typeof(clipfps) == "function" then
-        pcall(clipfps, 60)
-    elseif typeof(set_fps_cap) == "function" then
-        pcall(set_fps_cap, 60)
-    else
-        pcall(function()
-            if settings and typeof(settings) == "function" then
-                local rs = settings():GetService("RenderSettings")
-                if rs and typeof(rs.FramerateCap) == "number" then rs.FramerateCap = 60 end
-            end
-        end)
-        if typeof(getgenv) == "function" then
-            local env = getgenv()
-            if env and typeof(env.setfpscap) == "function" then pcall(env.setfpscap, 60) end
-        end
-    end
-end)
-
-pcall(function() if getgenv then getgenv().ForceReload = true end end)
 if _G.AutoLeviathanFull_Loaded then
     local env = (getgenv and getgenv()) or _G
     if not env.ForceReload then
@@ -85,18 +57,12 @@ T, ModeDisplay = (function()
         ["ann.dc"] = { en = "DC Server", es = "Servidor de Discord", zh = "DC 服务器", th = "เซิร์ฟเวอร์ DC" },
         ["auto.buso"] = { en = "Auto Buso (Haki)", es = "Buso automático (Haki)", zh = "自动霸气 (Buso)", th = "บูโสะอัตโนมัติ (ฮาคิ)" },
         ["auto.fast"] = { en = "Auto Fast Mode", es = "Modo rápido automático", zh = "自动快速模式", th = "โหมดเร็วอัตโนมัติ" },
-        ["auto.fast.desc"] = { en = "Enables Fast Mode and reduces map materials", es = "Activa el modo rápido del juego y reduce los materiales del mapa", zh = "启用游戏快速模式并降低地图材质", th = "เปิดโหมดเร็วของเกมและลดวัสดุของแผนที่" },
-        ["auto.full"] = { en = "Auto Leviathan Full", es = "Leviathan automático completo", zh = "全自动利维坦", th = "ลีวายาธานอัตโนมัติเต็มรูปแบบ" },
-        ["auto.ken"] = { en = "Auto Ken (Observation)", es = "Ken automático (Observacion)", zh = "自动见闻色 (Ken)", th = "เคนอัตโนมัติ (ฮาคิสังเกต)" },
-        ["auto.ken.desc"] = { en = "Quietly requests Observation through the existing game remote, then checks the normal Ken state", es = "Solicita Observación en silencio mediante el remote del juego y comprueba su estado normal", zh = "通过现有游戏 remote 静默请求开启见闻色，并继续检测正常的见闻状态", th = "ส่งคำขอเปิดฮาคิสังเกตแบบเงียบผ่าน remote ของเกม และตรวจสอบสถานะปกติต่อไป" },
+        ["auto.full"] = { en = "Full Auto Leviathan", es = "Leviathan automático completo", zh = "全自动利维坦", th = "ลีวายาธานอัตโนมัติเต็มรูปแบบ" },
+        ["auto.ken"] = { en = "Auto Ken (Observation)", es = "Ken automático (Observación)", zh = "自动见闻色 (Ken)", th = "เคนอัตโนมัติ (ฮาคิสังเกต)" },
         ["auto.v3"] = { en = "Auto V3", es = "V3 automático", zh = "自动 V3", th = "V3 อัตโนมัติ" },
-        ["auto.v3.desc"] = { en = "Auto activate race V3", es = "Activa la habilidad V3 de la raza", zh = "自动开启种族 V3", th = "เปิดสกิล V3 ของเผ่าอัตโนมัติ" },
         ["auto.v4"] = { en = "Auto V4", es = "V4 automático", zh = "自动 V4", th = "V4 อัตโนมัติ" },
-        ["auto.v4.desc"] = { en = "Auto activate race V4 when full", es = "Activa la V4 cuando la energía esta llena", zh = "能量满自动开启种族 V4", th = "เปิด V4 อัตโนมัติเมื่อพลังเต็ม" },
         ["boat.height"] = { en = "Boat Height", es = "Altura del barco", zh = "船高度", th = "ความสูงเรือ" },
-        ["boat.height.desc"] = { en = "Locked boat Y height while travelling (30–500)", es = "Altura Y fija del barco al navegar (30-500)", zh = "航行时锁定船的 Y 高度（30–500）", th = "ล็อกความสูงแกน Y ของเรือขณะแล่น (30–500)" },
         ["boat.speed"] = { en = "Boat Speed", es = "Velocidad del barco", zh = "船速度", th = "ความเร็วเรือ" },
-        ["boat.speed.desc"] = { en = "Boat and cruise speed (50–500). Return speed is fixed at 300", es = "Velocidad de navegación y patrulla (50-500). La velocidad de regreso es 300", zh = "开船与巡航速度（50–500）；返航速度固定为 300", th = "ความเร็วเรือและล่องเรือ (50–500) ความเร็วขากลับกำหนดไว้ที่ 300" },
         ["return.mode"] = { en = "Return Method", es = "Método de regreso", zh = "返航方式", th = "วิธีกลับ" },
         ["return.home"] = { en = "Home Button / Spawn Point", es = "Botón de inicio / Punto de aparición", zh = "Home Button / 重生点", th = "ปุ่ม Home / จุดเกิด" },
         ["return.boat"] = { en = "Return by Boat", es = "Regresar en barco", zh = "坐船返航", th = "กลับด้วยเรือ" },
@@ -104,12 +70,10 @@ T, ModeDisplay = (function()
         ["destination.tiki"] = { en = "Tiki", es = "Tiki", zh = "Tiki", th = "Tiki" },
         ["destination.hydra"] = { en = "Hydra", es = "Hydra", zh = "Hydra", th = "Hydra" },
         ["ignite.lantern"] = { en = "Ignite Lantern", es = "Encender la linterna", zh = "点燃灯笼", th = "จุดโคมไฟ" },
-        ["ignite.lantern.desc"] = { en = "When the Freezing Hydra Island event is active, interact with its lantern", es = "Interactúa con la linterna cuando esté activo el evento de la Isla Hydra Congelada", zh = "出现 Freezing Hydra Island 时自动与灯笼交互", th = "โต้ตอบกับโคมไฟเมื่ออีเวนต์ Freezing Hydra Island ทำงาน" },
-        ["bribe.cd"] = { en = "On Cooldown", es = "En espera", zh = "CD中", th = "กำลังคูลดาวน์" },
-        ["bribe.done"] = { en = "Complete", es = "Completado", zh = "已完毕", th = "เสร็จสิ้น" },
+        ["bribe.cd"] = { en = "On Cooldown", es = "En enfriamiento", zh = "CD中", th = "กำลังคูลดาวน์" },
+        ["bribe.done"] = { en = "Complete", es = "Completado", zh = "已完成", th = "เสร็จสิ้น" },
         ["bribe.unknown"] = { en = "Unknown", es = "Desconocido", zh = "未知", th = "ไม่ทราบ" },
         ["cruise.return"] = { en = "Return after 10 km", es = "Volver tras 10 km", zh = "航行10km后返回", th = "กลับหลังจาก 10 กม." },
-        ["cruise.return.desc"] = { en = "On: cruises back and forth between points A and B. Off: sails straight ahead without turning around", es = "Activado: va y vuelve entre los puntos A y B. Desactivado: navega en linea recta sin dar la vuelta", zh = "开启后A/B两点来回巡航；关闭则一直向前航行，不折返", th = "เปิด: แล่นไปกลับระหว่างจุด A และ B / ปิด: แล่นตรงไปข้างหน้าโดยไม่กลับ" },
         ["craft.auto"] = { en = "Auto Craft", es = "Fabricar automáticamente", zh = "自动制作", th = "คราฟต์อัตโนมัติ" },
         ["craft.auto.desc"] = { en = "Auto craft scrolls of selected quality", es = "Fabrica pergaminos de la calidad elegida", zh = "开启后按所选品质自动制作卷轴", th = "คราฟต์ม้วนตามระดับที่เลือกอัตโนมัติ" },
         ["craft.miss.item"] = { en = "Missing {k} ({a}/{b})", es = "Falta {k} ({a}/{b})", zh = "缺 {k} ({a}/{b})", th = "ขาด {k} ({a}/{b})" },
@@ -125,7 +89,8 @@ T, ModeDisplay = (function()
         ["craft.status.noRecipe"] = { en = "Recipe not found: {name}", es = "Receta no encontrada: {name}", zh = "配方不存在: {name}", th = "ไม่พบสูตร: {name}" },
         ["craft.status.none"] = { en = "Off", es = "Desactivado", zh = "未开启", th = "ปิด" },
         ["craft.store"] = { en = "Auto Store Fruits", es = "Guardar frutas automáticamente", zh = "自动存果实", th = "เก็บผลไม้อัตโนมัติ" },
-        ["craft.unlock"] = { en = "Auto Unlock Mythical Scroll", es = "Desbloquear y fabricar pergamino mítico", zh = "自动解锁并合成神话卷轴", th = "ปลดล็อกและคราฟต์ม้วนเทพนิยายอัตโนมัติ" },
+        ["craft.closegacha"] = { en = "Auto Close Gacha UI", es = "Cerrar ventana de gacha automáticamente", zh = "自动关闭抽果页面", th = "ปิดหน้าต่างสุ่มผลไม้อัตโนมัติ" },
+        ["craft.unlock"] = { en = "Auto Unlock & Craft Mythical Scroll", es = "Desbloquear y fabricar pergamino mítico", zh = "自动解锁并合成神话卷轴", th = "ปลดล็อกและคราฟต์ม้วนเทพนิยายอัตโนมัติ" },
         ["craft.unlock.desc"] = { en = "Builds only missing recipe amounts to unlock Mythical. Also enable Auto Craft for Mythical to keep crafting after the first one", es = "Fabrica solo las cantidades que faltan para desbloquear el mítico. Activa también la fabricación automática de míticos para continuar", zh = "只补齐解锁神话卷轴所需的数量；若还开启神话自动合成，完成首张后会继续循环", th = "คราฟต์เฉพาะจำนวนที่ขาดเพื่อปลดล็อกม้วนเทพนิยาย และเปิดคราฟต์ม้วนเทพนิยายเพื่อให้ทำต่อหลังม้วนแรก" },
         ["craft.unlock.done"] = { en = "Mythical Scroll crafted: auto unlock stopped", es = "Pergamino mítico fabricado: desbloqueo detenido", zh = "神话卷轴已合成：自动解锁已停止", th = "คราฟต์ม้วนเทพนิยายแล้ว: หยุดการปลดล็อกอัตโนมัติ" },
         ["craft.unlock.retry"] = { en = "Retrying craft", es = "Reintentando fabricación", zh = "重试制作", th = "ลองคราฟต์ใหม่" },
@@ -141,26 +106,22 @@ T, ModeDisplay = (function()
         ["detail.follow"] = { en = "Following", es = "Siguiendo a", zh = "跟随", th = "กำลังตาม" },
         ["detail.no.boat"] = { en = "No boat", es = "Sin barco", zh = "船不存在", th = "ไม่มีเรือ" },
         ["detail.no.captain"] = { en = "No captain selected", es = "Sin capitán seleccionado", zh = "未选择队长", th = "ยังไม่ได้เลือกหัวหน้าทีม" },
-        ["detail.not.seated"] = { en = "Not seated", es = "Sin asiento", zh = "未坐船", th = "ยังไม่ได้นั่ง" },
+        ["detail.not.seated"] = { en = "Not seated", es = "No sentado", zh = "未入座", th = "ยังไม่ได้นั่ง" },
         ["detail.seat"] = { en = "Current Seat", es = "Asiento actual", zh = "当前座位", th = "ที่นั่งปัจจุบัน" },
-        ["detail.teammates"] = { en = "Teammates On Board", es = "Compañeros a bordo", zh = "队友上船", th = "เพื่อนร่วมทีมบนเรือ" },
+        ["detail.teammates"] = { en = "Teammates On Board", es = "Compañeros a bordo", zh = "船上队友", th = "เพื่อนร่วมทีมบนเรือ" },
         ["dragon.farm"] = { en = "Dragonstorm for Farming", es = "Usar Dragonstorm al farmear", zh = "刷海使用龙炮", th = "ใช้ Dragonstorm ตอนฟาร์ม" },
-        ["dragon.farm.desc"] = { en = "Use Dragonstorm for sea events (not Leviathan)", es = "Usa Dragonstorm en los eventos marinos (no en el Leviathan)", zh = "海上事件用 Dragonstorm 打（利维坦不用）", th = "ใช้ Dragonstorm กับอีเวนต์ทะเล (ไม่ใช่ลีวายาธาน)" },
         ["dragon.leviathan"] = { en = "Dragonstorm vs Leviathan", es = "Dragonstorm contra el Leviathan", zh = "龙炮打利维坦", th = "Dragonstorm กับลีวายาธาน" },
-        ["dragon.leviathan.desc"] = { en = "Shoot Leviathan with Dragonstorm", es = "Dispara al Leviathan con Dragonstorm (funciona sin el modo de farmeo)", zh = "打利维坦时用 Dragonstorm 射击（不开刷海龙炮也能用）", th = "ยิงลีวายาธานด้วย Dragonstorm" },
         ["fast.attack"] = { en = "Fast Attack", es = "Ataque rápido", zh = "快速攻击", th = "โจมตีเร็ว" },
-        ["fast.attack.desc"] = { en = "Fast M1 attacks (not while seated)", es = "Ataques M1 rápidos (no mientras estas sentado)", zh = "近战/剑 M1 快速攻击（坐船时不攻击）", th = "โจมตี M1 แบบเร็ว (ไม่ทำงานขณะนั่ง)" },
         ["follow.player"] = { en = "Follow Player", es = "Seguir jugador", zh = "跟随玩家", th = "ตามผู้เล่น" },
-        ["fps.boost"] = { en = "FPS Boost", es = "Optimizacion de FPS", zh = "FPS 优化", th = "เพิ่ม FPS" },
-        ["fps.boost.desc"] = { en = "Cut water waves, shadows, particles and map materials; also applies to islands streamed in later. Rejoin to restore", es = "Recorta olas, sombras, particulas y materiales del mapa; tambien se aplica a las islas que se cargan despues. Reingresa para restaurar", zh = "削减海浪、阴影、粒子和地图材质，之后新加载的岛屿也会自动套用；关闭后需重进恢复", th = "ตัดคลื่นน้ำ เงา อนุภาค และวัสดุของแผนที่ รวมถึงเกาะที่โหลดเข้ามาทีหลัง ต้องเข้าเกมใหม่เพื่อคืนค่า" },
-        ["hunt.events"] = { en = "Fight Sea Events While Hunting", es = "Atacar eventos mientras busca", zh = "寻找利维坦时攻击海上事件", th = "ต่อสู้กับอีเวนต์ทะเลขณะล่าลีวายาธาน" },
+        ["fps.boost"] = { en = "FPS Boost", es = "Optimización de FPS", zh = "FPS 优化", th = "เพิ่ม FPS" },
+        ["hunt.events"] = { en = "Keep Farming Sea Events When CD Is Ready", es = "Seguir farmeando eventos marinos cuando el CD esté listo", zh = "cd好了继续刷海上事件", th = "CD พร้อมแล้วฟาร์มอีเวนต์ทะเลต่อ" },
         ["hunt.events.desc"] = { en = "Fight sea events during hunt", es = "Ataca eventos marinos mientras busca al Leviathan", zh = "寻找利维坦途中打海上事件", th = "ต่อสู้กับอีเวนต์ทะเลระหว่างล่าลีวายาธาน" },
         ["hunt.select.events"] = { en = "Select Sea Events To Fight", es = "Eventos que debe atacar", zh = "选择攻击的海上事件", th = "เลือกอีเวนต์ทะเลที่จะต่อสู้" },
-        ["hunt.select.events.desc"] = { en = "Only fight selected events, skip others (empty = all)", es = "Solo ataca los eventos marcados; el resto los ignora (vacio = todos)", zh = "只攻击选择的事件，未选择的不攻击继续开船（不选=全部）", th = "ต่อสู้เฉพาะอีเวนต์ที่เลือก ส่วนที่เหลือข้าม (ไม่เลือก = ทั้งหมด)" },
+        ["hunt.select.events.desc"] = { en = "Only fight selected events, skip others (empty = all)", es = "Solo ataca los eventos marcados; el resto los ignora (vacío = todos)", zh = "只攻击选择的事件，未选择的不攻击继续开船（不选=全部）", th = "ต่อสู้เฉพาะอีเวนต์ที่เลือก ส่วนที่เหลือข้าม (ไม่เลือก = ทั้งหมด)" },
         ["hunt.skip.unselected"] = { en = "Skipped an unselected sea event", es = "Se omitió un evento marino no seleccionado", zh = "已跳过未选择的海上目标", th = "ข้ามอีเวนต์ทะเลที่ไม่ได้เลือกแล้ว" },
         ["info.ui"] = { en = "Info Display UI", es = "Panel de información", zh = "信息显示 UI", th = "แสดงข้อมูลบนหน้าจอ" },
         ["info.ui.desc"] = { en = "Show live info overlay at top", es = "Muestra un panel con información en vivo en pantalla", zh = "开启后屏幕顶部生成实时信息浮层", th = "แสดงแผงข้อมูลแบบเรียลไทม์ด้านบนหน้าจอ" },
-        ["ken.status"] = { en = "Observation (Ken)", es = "Observacion (Ken)", zh = "见闻色 (Ken)", th = "ฮาคิสังเกต (เคน)" },
+        ["ken.status"] = { en = "Observation (Ken)", es = "Observación (Ken)", zh = "见闻色 (Ken)", th = "ฮาคิสังเกต (เคน)" },
         ["ken.status.fail"] = { en = "Could not enable (blocked or on cooldown)", es = "No se pudo activar (bloqueado o en enfriamiento)", zh = "无法开启（被限制或冷却中）", th = "เปิดไม่สำเร็จ (ถูกจำกัดหรือกำลังคูลดาวน์)" },
         ["ken.status.locked"] = { en = "Ken is not unlocked on this account", es = "Esta cuenta no tiene el Ken desbloqueado", zh = "该账号未解锁见闻色", th = "บัญชีนี้ยังไม่ได้ปลดล็อกเคน" },
         ["ken.status.off"] = { en = "Off", es = "Desactivado", zh = "未开启", th = "ปิด" },
@@ -168,29 +129,27 @@ T, ModeDisplay = (function()
         ["ken.status.trying"] = { en = "Enabling...", es = "Activando...", zh = "正在开启...", th = "กำลังเปิด..." },
         ["language"] = { en = "Language", es = "Idioma", zh = "语言", th = "ภาษา" },
         ["language.desc"] = { en = "Interface language. You can also switch it live from the executor with getgenv().language = \"ไทย\"", es = "Idioma de la interfaz. También puedes cambiarlo en vivo desde el ejecutor con getgenv().language = \"ไทย\"", zh = "界面语言。也可以在执行器里用 getgenv().language = \"ไทย\" 实时切换", th = "ภาษาของอินเทอร์เฟซ เปลี่ยนสดจาก executor ได้ด้วย getgenv().language = \"ไทย\"" },
-        ["menu.keybind"] = { en = "Menu Keybind", es = "Tecla del menu", zh = "菜单快捷键", th = "ปุ่มลัดเปิดเมนู" },
+        ["menu.keybind"] = { en = "Menu Keybind", es = "Tecla del menú", zh = "菜单快捷键", th = "ปุ่มลัดเปิดเมนู" },
         ["mode.captain"] = { en = "Captain", es = "Capitán", zh = "开船", th = "กัปตัน" },
         ["mode.follower"] = { en = "Follower", es = "Seguidor", zh = "跟随", th = "ผู้ตาม" },
         ["mode.select"] = { en = "Mode Select", es = "Selección de modo", zh = "模式选择", th = "เลือกโหมด" },
         ["notify.lang.changed"] = { en = "Language changed", es = "Idioma cambiado", zh = "语言已切换", th = "เปลี่ยนภาษาแล้ว" },
-        ["notify.locked.hunt"] = { en = "In Follower mode the captain handles the hunt settings.", es = "En modo seguidor los ajustes de caza los lleva el Capitán.", zh = "船员模式下，狩猎设置由船长负责。", th = "ในโหมดผู้ตาม กัปตันจะเป็นคนจัดการตั้งค่าการล่า" },
-        ["notify.locked.player"] = { en = "In Captain mode you do not pick who to follow. Switch to Follower.", es = "En modo Capitán no se elige a quién seguir. Cambia a Seguidor.", zh = "船长模式下不能选择跟随对象，请切换到船员模式。", th = "ในโหมดกัปตันคุณไม่ต้องเลือกคนที่จะตาม ให้สลับไปโหมดผู้ตาม" },
+        ["notify.locked.hunt"] = { en = "In Follower mode the captain handles the hunt settings.", es = "En modo seguidor los ajustes de caza los lleva el Capitán.", zh = "跟随模式下，狩猎设置由开船的队长负责。", th = "ในโหมดผู้ตาม กัปตันจะเป็นคนจัดการตั้งค่าการล่า" },
+        ["notify.locked.player"] = { en = "In Captain mode you do not pick who to follow. Switch to Follower.", es = "En modo Capitán no se elige a quién seguir. Cambia a Seguidor.", zh = "开船模式下不能选择跟随对象，请切换到跟随模式。", th = "ในโหมดกัปตันคุณไม่ต้องเลือกคนที่จะตาม ให้สลับไปโหมดผู้ตาม" },
         ["notify.locked.solo"] = { en = "Solo sea farming controls this switch. Turn solo farming off first.", es = "El modo en solitario controla este interruptor. Apaga antes el farmeo en solitario.", zh = "单人刷海模式控制此开关，请先关闭单人刷海。", th = "การฟาร์มอีเวนต์ทะเลแบบเดี่ยวควบคุมสวิตช์นี้ ปิดการฟาร์มแบบเดี่ยวก่อน" },
         ["notify.locked.title"] = { en = "Option locked", es = "Opción bloqueada", zh = "选项已锁定", th = "ตัวเลือกถูกล็อก" },
-        ["notify.mode.captain"] = { en = "Captain mode: the player list is locked.", es = "Modo Capitán: la lista de jugadores queda bloqueada.", zh = "船长模式：玩家列表已锁定。", th = "โหมดกัปตัน: รายชื่อผู้เล่นถูกล็อก" },
-        ["notify.mode.follower"] = { en = "Follower mode: pick who to follow. The captain handles the hunt settings.", es = "Modo seguidor: elige a quién seguir. Los ajustes de caza los lleva el Capitán.", zh = "船员模式：选择要跟随的玩家，狩猎设置由船长负责。", th = "โหมดผู้ตาม: เลือกคนที่จะตาม ส่วนการตั้งค่าการล่าให้กัปตันจัดการ" },
+        ["notify.mode.captain"] = { en = "Captain mode: the player list is locked.", es = "Modo Capitán: la lista de jugadores queda bloqueada.", zh = "开船模式：玩家列表已锁定。", th = "โหมดกัปตัน: รายชื่อผู้เล่นถูกล็อก" },
+        ["notify.mode.follower"] = { en = "Follower mode: pick who to follow. The captain handles the hunt settings.", es = "Modo seguidor: elige a quién seguir. Los ajustes de caza los lleva el Capitán.", zh = "跟随模式：选择要跟随的玩家，狩猎设置由开船的队长负责。", th = "โหมดผู้ตาม: เลือกคนที่จะตาม ส่วนการตั้งค่าการล่าให้กัปตันจัดการ" },
         ["notify.players.refreshed"] = { en = "Player list updated.", es = "Lista de jugadores actualizada.", zh = "玩家列表已更新。", th = "อัปเดตรายชื่อผู้เล่นแล้ว" },
         ["notify.ready"] = { en = "Auto Leviathan ready", es = "Leviathan automático listo", zh = "全自动利维坦已就绪", th = "Auto Leviathan พร้อมใช้งาน" },
         ["notify.title"] = { en = "RJR Hub Notify", es = "RJR Hub | Aviso", zh = "RJR Hub 通知", th = "แจ้งเตือน RJR Hub" },
         ["notstarted"] = { en = "Off", es = "Desactivado", zh = "未开启", th = "ปิด" },
-        ["player.tween.speed"] = { en = "Player Tween Speed", es = "Velocidad de desplazamiento", zh = "玩家 Tween 速度", th = "ความเร็วเคลื่อนที่ของผู้เล่น" },
-        ["player.tween.speed.desc"] = { en = "Player travel speed on foot to boats and sea-event targets (50–500). Applies to teleports and the combat hover", es = "Velocidad a pie al ir al barco y a los eventos marinos (50-500). Afecta a los teletransportes y a la suspensión en combate", zh = "步行前往船和海上事件目标的移动速度（50–500），作用于传送与战斗悬浮", th = "ความเร็วในการเดินไปยังเรือและเป้าหมายอีเวนต์ทะเล (50–500) ใช้กับการวาร์ปและการบินตอนต่อสู้" },
+        ["player.tween.speed"] = { en = "Player Move Speed", es = "Velocidad de desplazamiento", zh = "人物移动速度", th = "ความเร็วเคลื่อนที่ของผู้เล่น" },
         ["refresh.btn"] = { en = "Refresh Player List", es = "Actualizar lista de jugadores", zh = "刷新玩家列表", th = "รีเฟรชรายชื่อผู้เล่น" },
-        ["remove.fog"] = { en = "Remove Fog", es = "Quitar la niebla", zh = "移除雾", th = "ลบหมอก" },
-        ["remove.fog.desc"] = { en = "Removes the fog layer (LightingLayers)", es = "Elimina la capa de niebla (LightingLayers) para ver mejor", zh = "删除雾层 LightingLayers，视野清晰", th = "ลบชั้นหมอก (LightingLayers)" },
-        ["reset.data"] = { en = "Reset Data", es = "Reiniciar datos", zh = "重置数据", th = "รีเซ็ตข้อมูล" },
-        ["respawn.rebuy"] = { en = "Auto Respawn", es = "Reaparecer automatico", zh = "自动重生", th = "เกิดใหม่อัตโนมัติ" },
-        ["respawn.rebuy.desc"] = { en = "Auto respawn back to Tiki", es = "Reaparece automaticamente en Tiki", zh = "自动重生回Tiki", th = "เกิดใหม่อัตโนมัติกลับไปที่ Tiki" },
+        ["remove.fog"] = { en = "Remove Fog", es = "Quitar la niebla", zh = "移除雾气", th = "ลบหมอก" },
+        ["reset.data"] = { en = "Reset Stats", es = "Reiniciar estadísticas", zh = "重置属性点", th = "รีเซ็ตค่าสถานะ" },
+        ["respawn.rebuy"] = { en = "Auto Respawn", es = "Reaparecer automático", zh = "自动重生", th = "เกิดใหม่อัตโนมัติ" },
+        ["respawn.rebuy.desc"] = { en = "Auto respawn back to Tiki", es = "Reaparece automáticamente en Tiki", zh = "自动重生回Tiki", th = "เกิดใหม่อัตโนมัติกลับไปที่ Tiki" },
         ["sec.combat"] = { en = "Combat Settings", es = "Ajustes de combate", zh = "战斗设置", th = "ตั้งค่าการต่อสู้" },
         ["sec.haki"] = { en = "Haki & Race", es = "Haki y raza", zh = "霸气与种族", th = "ฮาคิและเผ่า" },
         ["sec.hunt"] = { en = "Hunt Settings", es = "Ajustes de caza", zh = "狩猎设置", th = "ตั้งค่าการล่า" },
@@ -200,18 +159,15 @@ T, ModeDisplay = (function()
         ["sec.team"] = { en = "Teammates", es = "Compañeros", zh = "队友", th = "เพื่อนร่วมทีม" },
         ["sec.travel"] = { en = "Travel Settings", es = "Ajustes de navegación", zh = "航行设置", th = "ตั้งค่าการเดินทาง" },
         ["sel.weapon"] = { en = "Select Weapon", es = "Seleccionar arma", zh = "选择武器", th = "เลือกอาวุธ" },
-        ["silent.aim"] = { en = "Silent aim (skills and shots)", es = "Aim assist (skills y disparos)", zh = "静默瞄准（技能与射击）", th = "เล็งอัตโนมัติ (สกิลและการยิง)" },
-        ["silent.aim.desc"] = { en = "Skills and gun shots are aimed at the current mob or Leviathan by rewriting the game remotes and the mouse module, without moving the camera", es = "Las habilidades y los disparos apuntan al mob o al Leviathan reescribiendo los remotes y el modulo del raton, sin mover la camara", zh = "技能和射击自动对准当前怪物或利维坦，改写游戏 remote 与鼠标模块，不移动视角", th = "สกิลและการยิงปืนจะเล็งไปที่มอนหรือลีวายาธานโดยแก้ไข remote ของเกมและโมดูลเมาส์ โดยไม่ขยับกล้อง" },
+        ["silent.aim"] = { en = "Silent aim (skills and shots)", es = "Apuntado silencioso (habilidades y disparos)", zh = "静默瞄准（技能与射击）", th = "เล็งแบบเงียบ (สกิลและการยิง)" },
         ["fruit.m1"] = { en = "Fruit M1", es = "M1 de fruta", zh = "果实 M1", th = "M1 ผลไม้" },
-        ["fruit.m1.desc"] = { en = "Normal fruit M1 aimed at the current sea-event or Leviathan target", es = "M1 normal de fruta al objetivo marino o Leviathan actual", zh = "向当前海活或利维坦目标部位释放普通果实普攻", th = "โจมตี M1 ผลไม้ไปยังเป้าหมายทะเลหรือลีวายาธานปัจจุบัน" },
-        ["skill.fruit"] = { en = "Skill Keys Fruit", es = "Teclas de habilidad (fruta)", zh = "技能按键 Fruit", th = "ปุ่มสกิล ผลไม้" },
-        ["skill.gun"] = { en = "Skill Keys Gun", es = "Teclas de habilidad (pistola)", zh = "技能按键 Gun", th = "ปุ่มสกิล ปืน" },
-        ["skill.melee"] = { en = "Skill Keys Melee", es = "Teclas de habilidad (puños)", zh = "技能按键 Melee", th = "ปุ่มสกิล หมัด" },
-        ["skill.sword"] = { en = "Skill Keys Sword", es = "Teclas de habilidad (espada)", zh = "技能按键 Sword", th = "ปุ่มสกิล ดาบ" },
+        ["skill.fruit"] = { en = "Skill Keys (Fruit)", es = "Teclas de habilidad (fruta)", zh = "技能按键（果实）", th = "ปุ่มสกิล (ผลไม้)" },
+        ["skill.gun"] = { en = "Skill Keys (Gun)", es = "Teclas de habilidad (pistola)", zh = "技能按键（枪）", th = "ปุ่มสกิล (ปืน)" },
+        ["skill.melee"] = { en = "Skill Keys (Melee)", es = "Teclas de habilidad (estilo de combate)", zh = "技能按键（近战）", th = "ปุ่มสกิล (หมัด)" },
+        ["skill.sword"] = { en = "Skill Keys (Sword)", es = "Teclas de habilidad (espada)", zh = "技能按键（剑）", th = "ปุ่มสกิล (ดาบ)" },
         ["solo.seafarm"] = { en = "Solo Sea Event Farming", es = "Farmeo marino en solitario", zh = "单人刷海上事件", th = "ฟาร์มอีเวนต์ทะเลแบบเดี่ยว" },
-        ["solo.seafarm.desc"] = { en = "Only attack sea events selected in the dropdown", es = "Ataca solo los eventos elegidos en la lista", zh = "攻击下拉框选中的海上事件", th = "โจมตีเฉพาะอีเวนต์ทะเลที่เลือกในเมนูเท่านั้น" },
         ["solo.boat"] = { en = "Solo Sea Farm Boat", es = "Barco para farmeo marino", zh = "刷海用船", th = "เรือสำหรับฟาร์มอีเวนต์ทะเล" },
-        ["solo.no.targets"] = { en = "No sea-event targets selected; solo farming is idle", es = "No hay objetivos marinos seleccionados; el farmeo está inactivo", zh = "未勾选任何海活目标；单人刷海已空闲，请先选择目标", th = "ยังไม่ได้เลือกเป้าหมายอีเวนต์ทะเล การฟาร์มเดี่ยวหยุดรอ โปรดเลือกเป้าหมาย" },
+        ["solo.no.targets"] = { en = "No sea-event targets selected; solo farming is idle", es = "No hay objetivos marinos seleccionados; el farmeo está inactivo", zh = "未勾选任何海上事件目标；单人刷海处于空闲，请先选择目标", th = "ยังไม่ได้เลือกเป้าหมายอีเวนต์ทะเล การฟาร์มเดี่ยวหยุดรอ โปรดเลือกเป้าหมาย" },
         ["solo.skip.unselected"] = { en = "Solo sea farm: skipped an unselected sea event", es = "Farmeo en solitario: se omitió un evento no seleccionado", zh = "单人刷海：已跳过未选择的海上目标", th = "ฟาร์มเดี่ยว: ข้ามอีเวนต์ทะเลที่ไม่ได้เลือกแล้ว" },
         ["status.current"] = { en = "Current Status", es = "Estado actual", zh = "当前状态", th = "สถานะปัจจุบัน" },
         ["status.detail"] = { en = "Details", es = "Detalles", zh = "详情", th = "รายละเอียด" },
@@ -229,13 +185,13 @@ T, ModeDisplay = (function()
         ["tab.perf"] = { en = "Performance", es = "Rendimiento", zh = "性能", th = "ประสิทธิภาพ" },
         ["tab.status"] = { en = "Leviathan", es = "Leviathan", zh = "利维坦", th = "ลีวายาธาน" },
         ["tab.webhook"] = { en = "Webhook", es = "Webhook", zh = "Webhook", th = "เว็บฮุก" },
-        ["target.gate"] = { en = "Gate Spawned (Ready)", es = "Puerta aparecida (lista)", zh = "门已出现 待开启", th = "ประตูเกิดแล้ว (พร้อม)" },
+        ["target.gate"] = { en = "Gate Spawned (Waiting to Open)", es = "Puerta aparecida (por abrir)", zh = "门已出现 待开启", th = "ประตูเกิดแล้ว (รอเปิด)" },
         ["target.heart"] = { en = "Heart", es = "Corazón", zh = "心脏", th = "หัวใจ" },
         ["target.hooked"] = { en = "Hooked", es = "Enganchado", zh = "已勾中", th = "เกี่ยวได้แล้ว" },
         ["target.hp"] = { en = "HP", es = "Vida", zh = "血量", th = "พลังชีวิต" },
         ["target.not.spawned"] = { en = "Not Spawned", es = "No apareció", zh = "未出现", th = "ยังไม่เกิด" },
         ["target.spawned"] = { en = "Spawned", es = "Aparecido", zh = "已出现", th = "เกิดแล้ว" },
-        ["tp.enchant"] = { en = "Teleport to Enchant NPC", es = "Teletransporte al NPC de encantamiento", zh = "传送到附魔NPC", th = "วาร์ปไปหา NPC คาถา" },
+        ["tp.enchant"] = { en = "Teleport to Enchant NPC", es = "Teletransporte al NPC de encantamiento", zh = "传送到附魔NPC", th = "วาร์ปไปหา NPC เสริมพลัง" },
         ["tab.enchant"] = { en = "Enchant", es = "Encantamiento", zh = "附魔", th = "เสริมพลัง" },
         ["enchant.weapon.type"] = { en = "Weapon Type", es = "Tipo de arma", zh = "武器类型", th = "ประเภทอาวุธ" },
         ["enchant.weapon"] = { en = "Weapon", es = "Arma", zh = "附魔武器", th = "อาวุธ" },
@@ -259,18 +215,18 @@ T, ModeDisplay = (function()
         ["ui.details"] = { en = "Details", es = "Detalles", zh = "详情", th = "รายละเอียด" },
         ["ui.teammates"] = { en = "Teammates", es = "Compañeros", zh = "队友", th = "เพื่อนร่วมทีม" },
         ["webhook.auto"] = { en = "Auto Send Progress", es = "Enviar progreso automáticamente", zh = "自动发送进度", th = "ส่งความคืบหน้าอัตโนมัติ" },
-        ["webhook.auto.desc"] = { en = "Send current status to webhook every 60s", es = "Envia el estado al webhook cada 60 segundos", zh = "每 60 秒发送当前状态到 webhook", th = "ส่งสถานะปัจจุบันไปยังเว็บฮุกทุก 60 วินาที" },
+        ["webhook.auto.desc"] = { en = "Master switch for auto sending; progress is sent every Send Interval seconds", es = "Interruptor general del envío automático; el progreso se envía cada «Intervalo» segundos", zh = "自动发送总开关；按「发送间隔」的秒数定时发送进度", th = "สวิตช์หลักของการส่งอัตโนมัติ; ส่งความคืบหน้าตามช่วงเวลาส่งที่ตั้งไว้" },
         ["webhook.interval"] = { en = "Send Interval (s)", es = "Intervalo (segundos)", zh = "发送间隔(秒)", th = "ช่วงเวลาส่ง (วินาที)" },
         ["webhook.off"] = { en = "Off", es = "Desactivado", zh = "未开启", th = "ปิด" },
-        ["webhook.send.bribe"] = { en = "Send On Cooldown Ready", es = "Enviar cuando el soborno este listo", zh = "CD好时发送", th = "ส่งเมื่อสินบนพร้อม" },
-        ["webhook.send.bribe.desc"] = { en = "Send once when bribe CD is ready", es = "Envia un aviso cuando termina la espera del soborno", zh = "贿赂CD结束时可发送一次", th = "ส่งครั้งเดียวเมื่อคูลดาวน์สินบนพร้อม" },
+        ["webhook.send.bribe"] = { en = "Send When Bribe CD Is Ready", es = "Enviar cuando el soborno esté listo", zh = "贿赂CD好时发送", th = "ส่งเมื่อสินบนพร้อม" },
+        ["webhook.send.bribe.desc"] = { en = "Send once when bribe CD is ready", es = "Envía un aviso cuando termina la espera del soborno", zh = "贿赂CD结束时发送一次", th = "ส่งครั้งเดียวเมื่อคูลดาวน์สินบนพร้อม" },
         ["webhook.send.heartgain"] = { en = "Send On Heart Obtained", es = "Enviar al obtener un corazón", zh = "获得心脏时发送", th = "ส่งเมื่อได้รับหัวใจ" },
-        ["webhook.send.heartgot"] = { en = "Send On Heart Grabbed", es = "Enviar cuando se engancha el corazón", zh = "得到心脏时发送", th = "ส่งเมื่อเกี่ยวหัวใจได้" },
+        ["webhook.send.heartgot"] = { en = "Send On Heart Hooked", es = "Enviar cuando se engancha el corazón", zh = "勾到心脏时发送", th = "ส่งเมื่อเกี่ยวหัวใจได้" },
         ["webhook.send.heartspawn"] = { en = "Send On Heart Spawn", es = "Enviar cuando aparece el corazón", zh = "心脏出现时发送", th = "ส่งเมื่อหัวใจเกิด" },
         ["webhook.send.leviathan"] = { en = "Send On Leviathan Spawn", es = "Enviar cuando aparece el Leviathan", zh = "利维坦出现时发送", th = "ส่งเมื่อลีวายาธานเกิด" },
         ["webhook.send.now"] = { en = "Send Now", es = "Enviar progreso ahora", zh = "立即发送进度", th = "ส่งตอนนี้" },
-        ["webhook.send.progress"] = { en = "Periodic Sail Progress", es = "Enviar progreso periodicamente", zh = "定时发送航海进度", th = "ส่งความคืบหน้าการเดินเรือเป็นระยะ" },
-        ["webhook.send.progress.desc"] = { en = "Send status/heart/scale/scroll counts every interval", es = "Envia estado, corazones, escamas y pergaminos cada cierto tiempo", zh = "每设定秒数发送 状态/心脏/鳞片/卷轴 数量", th = "ส่งสถานะ/หัวใจ/สเกล/จำนวนม้วนตามช่วงเวลา" },
+        ["webhook.send.progress"] = { en = "Periodic Sail Progress", es = "Enviar progreso periódicamente", zh = "定时发送航海进度", th = "ส่งความคืบหน้าการเดินเรือเป็นระยะ" },
+        ["webhook.send.progress.desc"] = { en = "Send status/heart/scale/scroll counts every interval", es = "Envía estado, corazones, escamas y pergaminos cada cierto tiempo", zh = "每设定秒数发送 状态/心脏/鳞片/卷轴 数量", th = "ส่งสถานะ/หัวใจ/สเกล/จำนวนม้วนตามช่วงเวลา" },
         ["webhook.send.scrollgain"] = { en = "Send On Scroll Obtained", es = "Enviar al obtener un pergamino", zh = "获得卷轴时发送", th = "ส่งเมื่อได้รับม้วน" },
         ["webhook.send.enchant"] = { en = "Send Every Enchant Result", es = "Enviar cada resultado de encantamiento", zh = "每次附魔结果都发送", th = "ส่งผลการเสริมพลังทุกรอบ" },
         ["wh.title.enchant"] = { en = "Auto Enchant Result", es = "Resultado de encantamiento automático", zh = "自动附魔结果", th = "ผลการเสริมพลังอัตโนมัติ" },
@@ -298,20 +254,20 @@ T, ModeDisplay = (function()
         ["wh.material"] = { en = "Materials", es = "Materiales", zh = "材料", th = "วัตถุดิบ" },
         ["wh.msg.bribe.ready"] = { en = "[Auto Leviathan] Bribe CD ready - progress {n}/5", es = "[Auto Leviathan] Soborno disponible - progreso {n}/5", zh = "[Auto Leviathan] 贿赂CD已好 进度 {n}/5", th = "[Auto Leviathan] คูลดาวน์สินบนพร้อม - ความคืบหน้า {n}/5" },
         ["wh.msg.heartgain"] = { en = "[Auto Leviathan] Heart obtained!", es = "[Auto Leviathan] ¡Corazón obtenido!", zh = "[Auto Leviathan] 获得心脏!", th = "[Auto Leviathan] ได้รับหัวใจ!" },
-        ["wh.msg.heartgot"] = { en = "[Auto Leviathan] Heart hooked!", es = "[Auto Leviathan] Corazón enganchado", zh = "[Auto Leviathan] 已勾到心脏!", th = "[Auto Leviathan] เกี่ยวหัวใจได้แล้ว!" },
-        ["wh.msg.heartspawn"] = { en = "[Auto Leviathan] Heart spawned!", es = "[Auto Leviathan] El corazón apareció", zh = "[Auto Leviathan] 心脏出现!", th = "[Auto Leviathan] หัวใจเกิดแล้ว!" },
-        ["wh.msg.leviathan"] = { en = "[Auto Leviathan] Leviathan spawned!", es = "[Auto Leviathan] El Leviathan apareció", zh = "[Auto Leviathan] 利维坦出现!", th = "[Auto Leviathan] ลีวายาธานเกิดแล้ว!" },
+        ["wh.msg.heartgot"] = { en = "[Auto Leviathan] Heart hooked!", es = "[Auto Leviathan] ¡Corazón enganchado!", zh = "[Auto Leviathan] 已勾到心脏!", th = "[Auto Leviathan] เกี่ยวหัวใจได้แล้ว!" },
+        ["wh.msg.heartspawn"] = { en = "[Auto Leviathan] Heart spawned!", es = "[Auto Leviathan] ¡El corazón apareció!", zh = "[Auto Leviathan] 心脏出现!", th = "[Auto Leviathan] หัวใจเกิดแล้ว!" },
+        ["wh.msg.leviathan"] = { en = "[Auto Leviathan] Leviathan spawned!", es = "[Auto Leviathan] ¡El Leviathan apareció!", zh = "[Auto Leviathan] 利维坦出现!", th = "[Auto Leviathan] ลีวายาธานเกิดแล้ว!" },
         ["wh.msg.scrollgain"] = { en = "[Auto Leviathan] Scroll obtained!", es = "[Auto Leviathan] ¡Pergamino obtenido!", zh = "[Auto Leviathan] 获得卷轴!", th = "[Auto Leviathan] ได้รับม้วน!" },
         ["wh.none"] = { en = "None", es = "Ninguno", zh = "无", th = "ไม่มี" },
         ["wh.scroll"] = { en = "Scrolls", es = "Pergaminos", zh = "卷轴", th = "ม้วน" },
         ["wh.sendfailed"] = { en = "Send Failed", es = "Error al enviar", zh = "发送失败", th = "ส่งไม่สำเร็จ" },
         ["wh.title.bribe"] = { en = "Bribe CD Ready", es = "Soborno disponible", zh = "贿赂CD已好", th = "คูลดาวน์สินบนพร้อม" },
         ["wh.title.heartgain"] = { en = "Heart Obtained", es = "Corazón obtenido", zh = "获得心脏", th = "ได้รับหัวใจ" },
-        ["wh.title.heartgot"] = { en = "Heart Grabbed", es = "Corazón enganchado", zh = "已勾到心脏", th = "เกี่ยวหัวใจได้" },
+        ["wh.title.heartgot"] = { en = "Heart Hooked", es = "Corazón enganchado", zh = "已勾到心脏", th = "เกี่ยวหัวใจได้" },
         ["wh.title.heartspawn"] = { en = "Heart Spawned", es = "Corazón aparecido", zh = "心脏出现", th = "หัวใจเกิด" },
         ["wh.title.leviathan"] = { en = "Leviathan Spawned", es = "Leviathan apareció", zh = "利维坦出现", th = "ลีวายาธานเกิด" },
         ["wh.title.lowplayers"] = { en = "Low Players", es = "Pocos jugadores", zh = "人数不足", th = "ผู้เล่นน้อย" },
-        ["wh.title.manual"] = { en = "Manual Send", es = "Envio manual", zh = "手动发送", th = "ส่งด้วยตนเอง" },
+        ["wh.title.manual"] = { en = "Manual Send", es = "Envío manual", zh = "手动发送", th = "ส่งด้วยตนเอง" },
         ["wh.title.progress"] = { en = "Sail Progress", es = "Progreso de navegación", zh = "航海进度", th = "ความคืบหน้าการเดินเรือ" },
         ["wh.title.scrollgain"] = { en = "Scroll Obtained", es = "Pergamino obtenido", zh = "获得卷轴", th = "ได้รับม้วน" },
     }
@@ -325,6 +281,7 @@ T, ModeDisplay = (function()
     local function ModeDisplay()
         return (_G.Mode == "Capitán") and T("mode.captain") or T("mode.follower")
     end
+    _G.RJR_LangFromLoader = (getgenv and NormalizeLanguage(getgenv().language)) ~= nil
     _G.Language = (getgenv and NormalizeLanguage(getgenv().language))
         or NormalizeLanguage(_G.Language)
         or "English"
@@ -359,10 +316,10 @@ if _G.AutoFastMode == nil then _G.AutoFastMode = false end
 if _G.FPSBoost == nil then _G.FPSBoost = false end
 if _G.AutoV3 == nil then _G.AutoV3 = false end
 if _G.AutoV4 == nil then _G.AutoV4 = false end
-if _G.BoatLockY == nil then _G.BoatLockY = 150 end
+if _G.BoatLockY == nil then _G.BoatLockY = 100 end
 if _G.BoatHeight == nil then _G.BoatHeight = _G.BoatLockY end
-if _G.BoatSpeed == nil then _G.BoatSpeed = 250 end
-if _G.PlayerTweenSpeed == nil then _G.PlayerTweenSpeed = 275 end
+if _G.BoatSpeed == nil then _G.BoatSpeed = 180 end
+if _G.PlayerTweenSpeed == nil then _G.PlayerTweenSpeed = 185 end
 if _G.FollowerSeatTrySeconds == nil then _G.FollowerSeatTrySeconds = 2 end
 if _G.ReturnMode == nil then _G.ReturnMode = "Boat" end
 if _G.LeviathanDestination == nil then _G.LeviathanDestination = "Tiki" end
@@ -378,6 +335,7 @@ if _G.EnchantWanted == nil then _G.EnchantWanted = {} end
 if _G.AutoRandomFruit == nil then _G.AutoRandomFruit = false end
 if _G.WebhookSendFruit == nil then _G.WebhookSendFruit = true end
 if _G.AutoStoreFruits == nil then _G.AutoStoreFruits = false end
+if _G.AutoCloseGachaUI == nil then _G.AutoCloseGachaUI = false end
 if _G.HuntFightEvents == nil then _G.HuntFightEvents = false end
 if _G.SoloSeaFarm == nil then _G.SoloSeaFarm = false end
 if _G.SoloSeaBoat == nil then _G.SoloSeaBoat = "Beast Hunter" end
@@ -438,11 +396,11 @@ TranslateStatus, SetStatus = (function(LanguageCode)
         ["No llegué al vendedor de barcos: reintentando"] = { en = "Did not reach boat dealer, retrying", zh = "未到达卖船点 稍后重试买船", th = "ไปไม่ถึงคนขายเรือ กำลังลองใหม่" },
         ["El barco desapareció: vuelo a comprar otro"] = { en = "Boat gone, flying to buy new boat", zh = "船已消失 平滑飞行去买船", th = "เรือหายไป กำลังบินไปซื้อเรือใหม่" },
         ["Barco nuevo comprado: esperando a los compañeros"] = { en = "New boat bought, waiting for teammates", zh = "新船已买 等待队友上船", th = "ซื้อเรือใหม่แล้ว กำลังรอเพื่อนร่วมทีม" },
-        ["Barco hundido (Y<0): lo abandono y compro otro"] = { en = "Boat Y below 0, abandoning and rebuying", zh = "船Y轴低于0 放弃当前船 重新买船", th = "เรืออยู่ต่ำกว่า Y 0 ทิ้งเรือและซื้อใหม่" },
-        ["Crucero atascado: bajo y vuelvo a subir para reiniciar"] = { en = "Cruise stalled, reseating and restarting", zh = "巡航卡船 下船重上重开驱动", th = "เรือค้างอยู่ กลับขึ้นที่นั่งและเริ่มใหม่" },
+        ["Barco hundido (Y<0): lo abandono y compro otro"] = { en = "Boat sank (Y<0), abandoning it and buying another", zh = "船沉了 (Y<0) 放弃这艘船 重新买船", th = "เรือจม (Y<0) ทิ้งเรือและซื้อลำใหม่" },
+        ["Crucero atascado: bajo y vuelvo a subir para reiniciar"] = { en = "Cruise stuck, getting off and back on to restart", zh = "巡航卡住 下船再上船重新启动", th = "ล่องเรือค้าง ลงแล้วขึ้นใหม่เพื่อเริ่มใหม่" },
         ["El capitán volvió al barco: dejo de pelear y vuelvo"] = { en = "Captain back on boat, returning to boat", zh = "队长已回船 停止战斗 返回船上", th = "กัปตันกลับขึ้นเรือแล้ว กำลังกลับไปที่เรือ" },
-        ["Farmeo marino: comprobando salir del asiento"] = { en = "Farming event, repeatedly checking seat", zh = "刷海上事件 反复检查脱离座位", th = "กำลังฟาร์มอีเวนต์ ตรวจที่นั่งซ้ำ" },
-        ["Pelea a pie: comprobando salir del asiento"] = { en = "Unseating to fight, checking repeatedly", zh = "下船战斗 反复检查脱离座位", th = "ลงจากที่นั่งเพื่อต่อสู้ ตรวจซ้ำ" },
+        ["Farmeo marino: comprobando salir del asiento"] = { en = "Sea farm: making sure I'm out of the seat", zh = "刷海上事件 检查是否已离开座位", th = "ฟาร์มอีเวนต์ทะเล: ตรวจว่าลุกจากที่นั่งแล้ว" },
+        ["Pelea a pie: comprobando salir del asiento"] = { en = "Fighting on foot: making sure I'm out of the seat", zh = "下船战斗 检查是否已离开座位", th = "ต่อสู้นอกเรือ: ตรวจว่าลุกจากที่นั่งแล้ว" },
         ["No consigo bajarme: salgo de este combate"] = { en = "Failed to unseat, exiting this combat", zh = "下船反复失败 退出本轮战斗", th = "ลงจากที่นั่งไม่สำเร็จ ออกจากการต่อสู้นี้" },
         ["Leviathan no encontrado por ahora: sigo esperando"] = { en = "Leviathan not found yet, still waiting", zh = "利维坦暂时未找到 继续等待出现", th = "ยังไม่พบลีวายาธาน กำลังรอต่อไป" },
         ["Vida recuperada: sigo atacando"] = { en = "HP restored, resuming attack", zh = "血量已恢复 继续攻击", th = "พลังชีวิตกลับมาแล้ว กลับไปโจมตี" },
@@ -455,7 +413,7 @@ TranslateStatus, SetStatus = (function(LanguageCode)
         ["Enganche fallido: no pude subir al asiento del arpón"] = { en = "Hook failed, could not board harpoon seat", zh = "勾心脏失败 上鱼叉座位失败", th = "เกี่ยวไม่สำเร็จ ขึ้นที่นั่งฉมวกไม่ได้" },
         ["Enganche: el corazón desapareció"] = { en = "Hook: heart gone", zh = "勾心脏 心脏已消失", th = "เกี่ยว: หัวใจหายไปแล้ว" },
         ["Enganche fallido: bajo del arpón para reintentar"] = { en = "Hook missed, unseating for next round", zh = "勾心脏 未勾中 下鱼叉座准备下一轮", th = "เกี่ยวพลาด ลงจากที่นั่งเพื่อรอบถัดไป" },
-        ["Enganche: la proa no apunta al corazón, no disparo esta ronda"] = { en = "Bow is not aimed at the heart, skipping this shot", zh = "船头没有对准心脏 本轮不开炮", th = "หัวเรือยังไม่หันเข้าหาหัวใจ ข้ามการยิงรอบนี้" },
+        ["Enganche: la proa no apunta al corazón, no disparo esta ronda"] = { en = "Bow is not aimed at the heart, skipping this shot", zh = "船头没有对准心脏 本轮不发射鱼叉", th = "หัวเรือยังไม่หันเข้าหาหัวใจ ข้ามการยิงรอบนี้" },
         ["Enganche: la proa se movió, vuelvo a alinearla"] = { en = "Bow moved, aligning it again before firing", zh = "船头跑偏了 回到驾驶座重新对准", th = "หัวเรือเบี้ยว กลับไปจัดแนวใหม่ก่อนยิง" },
         ["No pude bajar del arpón: intento la siguiente ronda"] = { en = "Hook: unseat failed, retrying next round", zh = "勾心脏 下鱼叉座失败 仍尝试下一轮", th = "เกี่ยว: ลงจากที่นั่งไม่สำเร็จ จะลองรอบถัดไป" },
         ["¡Corazón enganchado!"] = { en = "Heart hooked", zh = "勾心脏成功", th = "เกี่ยวหัวใจได้แล้ว" },
@@ -468,7 +426,7 @@ TranslateStatus, SetStatus = (function(LanguageCode)
         ["Volviendo a Tiki: el corazón desapareció, cancelo"] = { en = "Returning to Tiki, heart gone, aborting", zh = "回Tiki 心脏已消失 中断航程", th = "กำลังกลับไป Tiki หัวใจหายไป ยกเลิก" },
         ["El corazón desapareció: dejo de volver a Tiki"] = { en = "Heart gone, stopping return to Tiki", zh = "心脏已消失 立即停止返回Tiki", th = "หัวใจหายไป หยุดการกลับ Tiki" },
         ["Debajo del corazón: espero 1.5 s"] = { en = "Under heart, waiting 1.5s", zh = "回Tiki 已到心脏正下方 等待1.5秒", th = "อยู่ใต้หัวใจ รอ 1.5 วินาที" },
-        ["De vuelta en Tiki: espero a que el corazón desaparezca"] = { en = "Back at Tiki, waiting for heart", zh = "已回到 Tiki 等待心脏消失", th = "กลับถึง Tiki แล้ว กำลังรอหัวใจ" },
+        ["De vuelta en Tiki: espero a que el corazón desaparezca"] = { en = "Back at Tiki, waiting for the heart to disappear", zh = "已回到 Tiki 等待心脏消失", th = "กลับถึง Tiki แล้ว รอให้หัวใจหายไป" },
         ["Se agotó la espera de compañeros"] = { en = "Timed out waiting for teammates", zh = "等待队友超时 不再等待", th = "รอเพื่อนร่วมทีมนานเกินไป" },
         ["Esperando compañeros: el capitán sube al timón primero"] = { en = "Waiting for team, captain helms first", zh = "等待队友 队长先上驾驶座", th = "กำลังรอทีม ให้กัปตันขับก่อน" },
         ["El barco desapareció: vuelvo a comprarlo"] = { en = "Boat gone, rebuying", zh = "等待队友 船已消失 返回重新买船", th = "เรือหายไป กำลังซื้อใหม่" },
@@ -484,9 +442,7 @@ TranslateStatus, SetStatus = (function(LanguageCode)
         ["4 compañeros a bordo: listos para farmear"] = { en = "4 teammates aboard, ready to farm", zh = "4名队友已上船 准备开船刷海", th = "เพื่อนร่วมทีมครบ 4 คนบนเรือ พร้อมฟาร์ม" },
         ["Leviathan apareció: dejo el farmeo y voy a cazarlo"] = { en = "Leviathan spawned, switching to hunt", zh = "利维坦出现 停止刷海 转猎杀", th = "ลีวายาธานเกิดแล้ว เปลี่ยนไปล่า" },
         ["Farmeo marino: peleando a pie"] = { en = "Farming event, fighting", zh = "刷海上事件 下船战斗中", th = "กำลังฟาร์มอีเวนต์ ต่อสู้อยู่" },
-        ["Corazón enganchado: subo al barco en 5 s"] = { en = "Heart hooked, boarding in 5s", zh = "心脏已勾中 等待5秒后上船", th = "เกี่ยวหัวใจได้แล้ว จะขึ้นเรือใน 5 วินาที" },
         ["Corazón enganchado: subo al timón"] = { en = "Heart hooked, boarding helm", zh = "心脏已勾中 上驾驶座", th = "เกี่ยวหัวใจได้แล้ว กำลังขึ้นไปที่พวงมาลัย" },
-        ["En el timón: vuelvo a Tiki en 10 s"] = { en = "On helm, returning to Tiki in 10s", zh = "已上驾驶座 等待10秒后返回Tiki", th = "อยู่ที่พวงมาลัย จะกลับ Tiki ใน 10 วินาที" },
         ["El corazón desapareció: voy al muelle a comprar barco"] = { en = "Heart gone, going to buy new boat", zh = "心脏已消失 前往码头买新船", th = "หัวใจหายไป กำลังไปซื้อเรือใหม่" },
         ["El barco desapareció: compro uno nuevo sin esperar el corazón"] = { en = "Boat gone, buying new boat now", zh = "船已消失 不等心脏 直接买新船", th = "เรือหายไป กำลังซื้อเรือใหม่ทันที" },
         ["El corazón desapareció y no pude bajarme: voy igual a comprar"] = { en = "Heart gone, unseat failed, heading to buy", zh = "心脏已消失 下船失败 仍尝试前往买船", th = "หัวใจหายไป ลงจากที่นั่งไม่สำเร็จ กำลังไปซื้อ" },
@@ -506,7 +462,7 @@ TranslateStatus, SetStatus = (function(LanguageCode)
         ["Leviathan detectado: voy a cazarlo"] = { en = "Leviathan detected, hunting", zh = "检测到利维坦 直接猎杀", th = "ตรวจพบลีวายาธาน กำลังล่า" },
         ["Soborno completado: empiezo la caza del Leviathan"] = { en = "Bribe done, hunting Leviathan", zh = "贿赂完毕 开始猎杀利维坦", th = "สินบนเสร็จแล้ว กำลังล่าลีวายาธาน" },
         ["Soborno incompleto: farmeo eventos mientras espero"] = { en = "Bribe incomplete, farming events", zh = "贿赂未完成 刷海上事件等CD", th = "สินบนยังไม่ครบ กำลังฟาร์มอีเวนต์" },
-        ["Farmeo en solitario: empiezo a patrullar"] = { en = "Solo farm: starting patrol", zh = "单人刷海 开始巡海", th = "ฟาร์มแบบเดี่ยว: เริ่มเดิน patrol" },
+        ["Farmeo en solitario: empiezo a patrullar"] = { en = "Solo farm: starting patrol", zh = "单人刷海 开始巡海", th = "ฟาร์มเดี่ยว: เริ่มลาดตระเวน" },
         ["Siguiendo: el barco está lejos, me acerco volando"] = { en = "Following, boat far, flying closer", zh = "跟随 船离得远 平滑飞行靠近", th = "กำลังตาม เรืออยู่ไกล บินเข้าไปใกล้" },
         ["Siguiendo: no hay asientos libres (¿4/4?)"] = { en = "Following, no free seat (4/4?)", zh = "跟随 没有空座位 (4/4已满?)", th = "กำลังตาม ไม่มีที่นั่งว่าง (4/4?)" },
         ["El corazón desapareció: subo al barco a seguir"] = { en = "Heart gone, boarding to follow", zh = "心脏已消失 上船跟随", th = "หัวใจหายไป ขึ้นเรือเพื่อตามต่อ" },
@@ -517,14 +473,14 @@ TranslateStatus, SetStatus = (function(LanguageCode)
         ["Leviathan apareció y no pude bajarme: reintentando"] = { en = "Leviathan spawned, unseat failed, retrying", zh = "利维坦出现 下船失败 重试中", th = "ลีวายาธานเกิดแล้ว ลงจากที่นั่งไม่สำเร็จ กำลังลองใหม่" },
         ["Leviathan apareció: me bajo a pelear"] = { en = "Leviathan spawned, unseating to fight", zh = "利维坦出现 下船战斗", th = "ลีวายาธานเกิดแล้ว ลงจากที่นั่งเพื่อต่อสู้" },
         ["El capitán bajó y yo no puedo: reintentando"] = { en = "Captain off, unseat failed, retrying", zh = "队长已下船 下船失败 重试中", th = "กัปตันลงจากเรือ ลงจากที่นั่งไม่สำเร็จ กำลังลองใหม่" },
-        ["El capitán bajó: bajo también"] = { en = "Captain off, following off", zh = "队长已下船 跟随下船", th = "กัปตันลงจากเรือ หยุดการตาม" },
-        ["Barco del capitán perdido: peleo mientras compra otro"] = { en = "Captain boat gone, fighting while he rebuys", zh = "队长船已消失 继续战斗 等队长买新船", th = "เรือกัปตันหายไป ต่อสู้ไปพลางระหว่างที่เขาซื้อใหม่" },
+        ["El capitán bajó: bajo también"] = { en = "Captain got off, getting off too", zh = "队长已下船 跟着下船", th = "กัปตันลงจากเรือแล้ว ลงตามด้วย" },
+        ["Barco del capitán perdido: peleo mientras compra otro"] = { en = "Captain's boat gone, fighting while the captain buys a new one", zh = "队长船已消失 继续战斗 等队长买新船", th = "เรือกัปตันหายไป ต่อสู้ระหว่างรอกัปตันซื้อเรือใหม่" },
         ["Leviathan apareció: fuerzo salir del viaje a la puerta"] = { en = "Leviathan spawned, exiting gate teleport", zh = "利维坦出现 强制退出门传送", th = "ลีวายาธานเกิดแล้ว ออกจากการวาร์ปไปประตู" },
         ["La puerta del Leviathan apareció: me teletransporto"] = { en = "Leviathan gate spawned, teleporting to gate", zh = "利维坦之门出现 传送到门位置", th = "ประตูลีวายาธานเกิดแล้ว กำลังวาร์ปไปประตู" },
         ["Me teletransporto al corazón"] = { en = "Teleporting to heart", zh = "传送到心脏位置", th = "กำลังวาร์ปไปที่หัวใจ" },
         ["Siguiendo al capitán (esperando el corazón)"] = { en = "Following captain (waiting heart)", zh = "跟随队长 (等心脏出现)", th = "กำลังตามกัปตัน (รอหัวใจ)" },
-        ["El capitán está a pie, sin objetivo: en espera"] = { en = "Captain off, no target, standby", zh = "队长下船中 无目标 待命", th = "กัปตันลงจากเรือ ไม่มีเป้าหมาย ยืนรอ" },
-        ["Barco hundido (Y<0)"] = { en = "Boat Y below 0", zh = "船Y轴低于0", th = "เรืออยู่ต่ำกว่า Y 0" },
+        ["El capitán está a pie, sin objetivo: en espera"] = { en = "Captain is off the boat, no target, standing by", zh = "队长已下船 无目标 待命", th = "กัปตันอยู่นอกเรือ ไม่มีเป้าหมาย ยืนรอ" },
+        ["Barco hundido (Y<0)"] = { en = "Boat sank (Y<0)", zh = "船沉了 (Y<0)", th = "เรือจม (Y<0)" },
         ["Barco destruido (vida 0)"] = { en = "Boat destroyed (0 HP)", zh = "船血量为0", th = "เรือถูกทำลาย (พลังชีวิต 0)" },
         ["Barco del capitán inservible"] = { en = "Captain's boat unusable", zh = "队长船不可用", th = "เรือของกัปตันใช้ไม่ได้" },
         ["Barco del capitán desaparecido"] = { en = "Captain's boat gone", zh = "队长船已消失", th = "เรือของกัปตันหายไป" },
@@ -541,6 +497,29 @@ TranslateStatus, SetStatus = (function(LanguageCode)
         ["Reinicio en curso: espero para comprar barco"] = { en = "Character reset in progress, waiting before buying a boat", zh = "正在重置角色 等待后再买船", th = "กำลังรีเซ็ตตัวละคร รอก่อนซื้อเรือ" },
         ["El reinicio en Tiki falló: reintentando"] = { en = "Reset at Tiki failed, retrying", zh = "Tiki 重置失败 正在重试", th = "รีเซ็ตที่ Tiki ล้มเหลว กำลังลองใหม่" },
         ["El reinicio se quedó colgado: lo libero y sigo"] = { en = "Reset got stuck: releasing it and continuing", zh = "重生卡住了 已解除锁定并继续", th = "การรีเซ็ตค้างอยู่ ปลดล็อกและทำต่อ" },
+        ["Corazón enganchado: subo al barco en 2 s"] = { en = "Heart hooked, boarding in 2s", zh = "心脏已勾中 等待2秒后上船", th = "เกี่ยวหัวใจได้แล้ว จะขึ้นเรือใน 2 วินาที" },
+        ["En el timón: vuelvo en barco en 2 s"] = { en = "At the helm, sailing back in 2s", zh = "已上驾驶座 等待2秒后开船返航", th = "อยู่ที่พวงมาลัย จะแล่นเรือกลับใน 2 วินาที" },
+        ["Navegación ocupada: espero antes de comprar barco"] = { en = "Navigation busy: waiting before buying a boat", zh = "导航被占用 稍后再买船", th = "การนำทางถูกใช้งานอยู่: รอก่อนซื้อเรือ" },
+        ["Sigo bloqueado: espero antes de volver a reiniciar"] = { en = "Still stuck: waiting before resetting again", zh = "仍然卡住 等待冷却后再重生", th = "ยังติดค้าง: รอก่อนรีเซ็ตอีกครั้ง" },
+        ["Enganche: el servidor no respondió al disparo, reintento"] = { en = "Hook: the server did not respond to the shot, retrying", zh = "勾心脏 服务器没有响应发射 重试", th = "เกี่ยว: เซิร์ฟเวอร์ไม่ตอบสนองการยิง กำลังลองใหม่" },
+        ["Enganche: el servidor rechazó el disparo (¿recarga?), reintento"] = { en = "Hook: the server rejected the shot (reloading?), retrying", zh = "勾心脏 服务器拒绝发射 (可能在冷却) 重试", th = "เกี่ยว: เซิร์ฟเวอร์ปฏิเสธการยิง (กำลังรีโหลด?) กำลังลองใหม่" },
+        ["Navegando la ruta fija a Hydra"] = { en = "Sailing the fixed route to Hydra", zh = "沿固定路线开往 Hydra", th = "กำลังแล่นตามเส้นทางที่กำหนดไป Hydra" },
+        ["Llegué al destino Hydra"] = { en = "Reached the Hydra destination", zh = "已到达 Hydra 目的地", th = "ถึงจุดหมาย Hydra แล้ว" },
+        ["Remotes del botón Home no disponibles: la navegación sigue detenida"] = { en = "Home Button remotes unavailable: navigation stays stopped", zh = "Home 按钮的远程事件不可用 导航保持暂停", th = "ไม่พบรีโมตของปุ่ม Home: หยุดการนำทางไว้" },
+        ["Falló el evento del botón Home: la navegación sigue detenida"] = { en = "Home Button event failed: navigation stays stopped", zh = "Home 按钮事件发送失败 导航保持暂停", th = "ส่งอีเวนต์ปุ่ม Home ไม่สำเร็จ: หยุดการนำทางไว้" },
+        ["Falló TeleportToSpawn: la navegación sigue detenida"] = { en = "TeleportToSpawn request failed: navigation stays stopped", zh = "TeleportToSpawn 请求失败 导航保持暂停", th = "คำขอ TeleportToSpawn ล้มเหลว: หยุดการนำทางไว้" },
+        ["Botón Home y TeleportToSpawn enviados: confirmando llegada a Tiki"] = { en = "Home Button and TeleportToSpawn sent: confirming arrival at Tiki", zh = "已发送 Home 按钮和 TeleportToSpawn 正在确认是否回到 Tiki", th = "ส่งปุ่ม Home และ TeleportToSpawn แล้ว: กำลังยืนยันว่าถึง Tiki" },
+        ["De vuelta en Tiki: navegación bloqueada"] = { en = "Back at Tiki: navigation locked", zh = "已回到 Tiki 导航已锁定", th = "กลับถึง Tiki แล้ว: ล็อกการนำทาง" },
+        ["TeleportToSpawn enviado, pero no se confirmó la llegada a Tiki: navegación bloqueada"] = { en = "TeleportToSpawn sent, but arrival at Tiki was not confirmed: navigation stays locked", zh = "已发送 TeleportToSpawn 但未确认回到 Tiki 导航保持锁定", th = "ส่ง TeleportToSpawn แล้วแต่ยืนยันไม่ได้ว่าถึง Tiki: ยังล็อกการนำทาง" },
+        ["Corazón enganchado: me detengo y vuelvo a Tiki con el botón Home"] = { en = "Heart hooked: stopping and returning to Tiki with the Home Button", zh = "心脏已勾中 停止移动 用 Home 按钮回 Tiki", th = "เกี่ยวหัวใจได้แล้ว: หยุดเคลื่อนที่และกลับ Tiki ด้วยปุ่ม Home" },
+        ["Corazón enganchado: me quedo a bordo para volver en barco"] = { en = "Heart hooked: staying aboard to sail back", zh = "心脏已勾中 留在船上随船返航", th = "เกี่ยวหัวใจได้แล้ว: อยู่บนเรือเพื่อกลับด้วยเรือ" },
+        ["En Tiki: espero al corazón y a que vuelva el barco"] = { en = "At Tiki: waiting for the heart and for the boat to return", zh = "已在 Tiki 等待心脏消失和船返回", th = "อยู่ที่ Tiki: รอหัวใจและรอเรือกลับมา" },
+        ["Esperando volver a Tiki con el botón Home"] = { en = "Waiting to return to Tiki via the Home Button", zh = "等待通过 Home 按钮回到 Tiki", th = "กำลังรอกลับ Tiki ด้วยปุ่ม Home" },
+        ["Fase del corazón terminada: espero el barco en Tiki"] = { en = "Heart phase ended: waiting for the boat at Tiki", zh = "心脏阶段结束 在 Tiki 等船返回", th = "จบช่วงหัวใจแล้ว: รอเรือที่ Tiki" },
+        ["El barco volvió a Tiki: sigo con el flujo principal"] = { en = "Boat is back at Tiki: resuming the main flow", zh = "船已回到 Tiki 继续主流程", th = "เรือกลับถึง Tiki แล้ว: ทำงานหลักต่อ" },
+        ["El barco no volvió a Tiki a tiempo: compro otro y sigo"] = { en = "Boat did not return to Tiki in time: buying another and continuing", zh = "船没有按时回到 Tiki 重新买船后继续主流程", th = "เรือไม่กลับถึง Tiki ทันเวลา: ซื้อใหม่แล้วทำงานต่อ" },
+        ["Farmeo en solitario: solo objetivos seleccionados"] = { en = "Solo farm: selected targets only", zh = "单人刷海 只打已选择的目标", th = "ฟาร์มเดี่ยว: เฉพาะเป้าหมายที่เลือก" },
+        ["Corazón desaparecido: voy al muelle a comprar barco"] = { en = "Heart gone, going to the dock to buy a boat", zh = "心脏已消失 前往码头买船", th = "หัวใจหายไป กำลังไปท่าเรือเพื่อซื้อเรือ" },
     }
     local StatusPatterns = {
         { es = "Personaje bloqueado en el sitio ({1}): lo libero", en = "Character stuck in place ({1}): freeing it", zh = "人物卡在原地 ({1}) 正在解卡", nested = false, th = "ตัวละครติดอยู่กับที่ ({1}): กำลังปลด" },
@@ -549,7 +528,7 @@ TranslateStatus, SetStatus = (function(LanguageCode)
         { es = "Volviendo a Tiki: corazón a {1} — voy justo debajo del corazón", en = "Returning, heart {1} away, moving under heart", zh = "回Tiki 心脏离船 {1} 开向心脏正下方", nested = false, th = "กำลังกลับ หัวใจห่าง {1} กำลังไปใต้หัวใจ" },
         { es = "Enganche: espero el resultado (disparo {1}, esperando {2} s)", en = "Hook: waiting after shot ({1} fired, {2}s)", zh = "勾心脏 发射后等待判断 (第{1}发 已等 {2} 秒)", nested = false, th = "เกี่ยว: รอผลหลังยิง (ยิงไป {1} นัด, {2} วินาที)" },
         { es = "Abriendo la puerta del Leviathan (intento {1}, cada 10 s)", en = "Opening Leviathan gate (attempt {1}, every 10s)", zh = "开启利维坦之门 第{1}次尝试 (每10秒一次)", nested = false, th = "กำลังเปิดประตูลีวายาธาน (ครั้งที่ {1}, ทุก 10 วินาที)" },
-        { es = "Esperando el corazón: me teletransporto (llevo {1} s)", en = "Waiting on heart, TPing to its position ({1}s)", zh = "等待心脏 传送至心脏位置 (已等 {1} 秒)", nested = false, th = "กำลังรอที่หัวใจ วาร์ปไปตำแหน่งหัวใจ ({1} วินาที)" },
+        { es = "Esperando el corazón: me teletransporto (llevo {1} s)", en = "Waiting for the heart, teleporting to it ({1}s)", zh = "等待心脏 传送至心脏位置 (已等 {1} 秒)", nested = false, th = "กำลังรอหัวใจ วาร์ปไปที่หัวใจ ({1} วินาที)" },
         { es = "Compañero lejos, recompra en espera: aguardo ({1} s)", en = "Teammate far, rebuy on cooldown, waiting ({1}s)", zh = "最近队员过远 重买冷却中 等待队友 ({1} 秒)", nested = false, th = "เพื่อนร่วมทีมห่าง ซื้อใหม่ติดคูลดาวน์ รออยู่ ({1} วินาที)" },
         { es = "Esperando a que el corazón desaparezca (llevo {1} s)", en = "Waiting for heart to vanish ({1}s)", zh = "等待心脏消失 (已等 {1} 秒)", nested = false, th = "กำลังรอให้หัวใจหายไป ({1} วินาที)" },
         { es = "[Auto Leviathan] Soborno disponible - progreso {1}/5", en = "[Auto Leviathan] Bribe ready - progress {1}/5", zh = "[Auto Leviathan] 贿赂CD已好 进度 {1}/5", nested = false, th = "[Auto Leviathan] สินบนพร้อม - ความคืบหน้า {1}/5" },
@@ -574,7 +553,7 @@ TranslateStatus, SetStatus = (function(LanguageCode)
         { es = "El Leviathan apareció: ataco en {1} s", en = "Leviathan spawned, attacking in {1}s", zh = "利维坦出现 等待{1}秒后攻击", nested = false, th = "ลีวายาธานเกิดแล้ว จะโจมตีใน {1} วินาที" },
         { es = "Enganche: subo al timón (intento {1})", en = "Hook: boarding helm (attempt {1})", zh = "勾心脏 上驾驶座 (第{1}次尝试)", nested = false, th = "เกี่ยว: ขึ้นไปที่พวงมาลัย (ครั้งที่ {1})" },
         { es = "Esperando compañeros a bordo ({1}/4)", en = "Waiting for teammates ({1}/4)", zh = "等待队友上船 ({1}/4)", nested = false, th = "กำลังรอเพื่อนร่วมทีม ({1}/4)" },
-        { es = "Sobornando al espía (intento {1}/4)", en = "Bribing spy ({1}/4)", zh = "贿赂间谍 第{1}次", nested = false, th = "กำลังให้สินบนสายลับ ({1}/4)" },
+        { es = "Sobornando al espía (intento {1}/4)", en = "Bribing the spy (attempt {1}/4)", zh = "贿赂间谍 (第{1}/4次)", nested = false, th = "กำลังให้สินบนสายลับ (ครั้งที่ {1}/4)" },
         { es = "Atacando al Leviathan: {1} - vida {2}", en = "Attacking the Leviathan: {1} - HP {2}", zh = "攻击利维坦: {1} 血量 {2}", nested = false, th = "กำลังโจมตีลีวายาธาน: {1} - พลังชีวิต {2}" },
         { es = "Vida baja: subo a evadir ({1})", en = "Low HP, flying to dodge ({1})", zh = "自身低血量 上飞悬空躲避 ({1})", nested = false, th = "พลังชีวิตต่ำ บินหนี ({1})" },
         { es = "Farmeo marino: {1} (llevo {2} s)", en = "Farming sea event: {1} ({2}s)", zh = "刷海上事件: {1} (已打 {2} 秒)", nested = false, th = "กำลังฟาร์มอีเวนต์ทะเล: {1} ({2} วินาที)" },
@@ -587,6 +566,9 @@ TranslateStatus, SetStatus = (function(LanguageCode)
         { es = "De caza: farmeo {1}", en = "Farming event while hunting: {1}", zh = "寻找利维坦途中 刷海上事件: {1}", nested = false, th = "ฟาร์มอีเวนต์ระหว่างล่า: {1}" },
         { es = "{1}: fabricado", en = "{1}: crafted", zh = "{1}: 已制作", nested = false, th = "{1}: คราฟต์แล้ว" },
         { es = "Falta {1} ({2}/{3})", en = "Missing {1} ({2}/{3})", zh = "缺 {1} ({2}/{3})", nested = false, th = "ขาด {1} ({2}/{3})" },
+        { es = "Enganche: espero la recarga del arpón (intento {1})", en = "Hook: waiting for the harpoon to reload (attempt {1})", zh = "勾心脏 等待鱼叉冷却 (第{1}次尝试)", nested = false, th = "เกี่ยว: รอฉมวกรีโหลด (ครั้งที่ {1})" },
+        { es = "El capitán sigue al timón: bajo a farmear {1}", en = "Captain still at the helm: getting off to farm {1}", zh = "队长仍在驾驶 下船去刷 {1}", nested = false, th = "กัปตันยังขับเรืออยู่: ลงไปฟาร์ม {1}" },
+        { es = "Error al fijar el punto de aparición en Tiki: {1}", en = "Tiki spawn setup error: {1}", zh = "设置 Tiki 重生点出错: {1}", nested = false, th = "ตั้งจุดเกิด Tiki ผิดพลาด: {1}" },
     }
     local function EscapePattern(text)
         return (text:gsub("([%^%$%(%)%%%.%[%]%*%+%-%?])", "%%%1"))
@@ -725,6 +707,7 @@ local ConfigKeys = {
     "EnchantWanted",
     "AutoRandomFruit",
     "AutoStoreFruits",
+    "AutoCloseGachaUI",
     "WebhookSendFruit",
     "HuntFightEvents",
     "SoloSeaFarm",
@@ -827,25 +810,13 @@ function LoadConfig()
     end)
 end
 LoadConfig()
-pcall(function()
-    if collectgarbage then
-        collectgarbage("setpause", 100)
-        collectgarbage("setstepmul", 300)
-    end
-end)
-task.spawn(function()
-    while true do
-        pcall(collectgarbage, "step", 2)
-        task.wait()
-    end
-end)
 do
     local function TravelNumber(value, fallback, minimum, maximum)
         return math.clamp(tonumber(value) or fallback, minimum, maximum)
     end
-    _G.BoatSpeed = TravelNumber(_G.BoatSpeed, 250, 50, 500)
-    _G.BoatHeight = TravelNumber(_G.BoatHeight, _G.BoatLockY or 150, 30, 500)
-    _G.PlayerTweenSpeed = TravelNumber(_G.PlayerTweenSpeed, 275, 50, 500)
+    _G.BoatSpeed = TravelNumber(_G.BoatSpeed, 180, 50, 500)
+    _G.BoatHeight = TravelNumber(_G.BoatHeight, _G.BoatLockY or 100, 30, 500)
+    _G.PlayerTweenSpeed = TravelNumber(_G.PlayerTweenSpeed, 185, 50, 500)
     _G.BoatLockY = _G.BoatHeight
 end
 do
@@ -902,6 +873,29 @@ local function GetCharacterParts()
     end
     return char, char:FindFirstChild("HumanoidRootPart"), char:FindFirstChildOfClass("Humanoid")
 end
+local CharPartCache = setmetatable({}, { __mode = "k" })
+local function SetCharCollide(char, on)
+    if not char then
+        return
+    end
+    local entry = CharPartCache[char]
+    local now = os.clock()
+    if not entry or now - entry.at > 1 then
+        local list = {}
+        for _, p in ipairs(char:GetDescendants()) do
+            if p:IsA("BasePart") then
+                list[#list + 1] = p
+            end
+        end
+        entry = { at = now, list = list }
+        CharPartCache[char] = entry
+    end
+    for _, p in ipairs(entry.list) do
+        if p.CanCollide ~= on and p.Parent then
+            p.CanCollide = on
+        end
+    end
+end
 local NoclipOn = false
 local LastNoclipApply = 0
 local function NoClip(v)
@@ -914,18 +908,10 @@ local function NoClip(v)
         end
         NoclipOn = true
         LastNoclipApply = os.clock()
-        for _, part in pairs(Character:GetDescendants()) do
-            if part:IsA("BasePart") then
-                part.CanCollide = false
-            end
-        end
+        SetCharCollide(Character, false)
     else
         NoclipOn = false
-        for _, part in pairs(Character:GetDescendants()) do
-            if part:IsA("BasePart") then
-                part.CanCollide = true
-            end
-        end
+        SetCharCollide(Character, true)
     end
 end
 local Tweening = false
@@ -933,6 +919,7 @@ local TWEEN_PART_NAME = "OptimizedTweenPart"
 local HoldCFrame = nil
 local LiveHoldFn = nil
 local TpActive = false
+local TpSerial = 0
 function GetTweenPart()
     local part = workspace:FindFirstChild(TWEEN_PART_NAME)
     if part and part:IsA("BasePart") then
@@ -950,6 +937,22 @@ function GetTweenPart()
     part.Transparency = 1
     part.Parent = workspace
     return part
+end
+function SeatAttached(hum, hrp)
+    local seat = hum and hum.SeatPart
+    if not seat or not seat.Parent then
+        return false
+    end
+    local char = hum.Parent
+    local Weld = seat:FindFirstChild("SeatWeld")
+    local p1 = Weld and Weld.Part1
+    if p1 and char and p1:IsDescendantOf(char) then
+        return true
+    end
+    if not hrp and char then
+        hrp = char:FindFirstChild("HumanoidRootPart")
+    end
+    return hrp ~= nil and (hrp.Position - seat.Position).Magnitude <= 5
 end
 local function StandUpFromSeat(seat, hum, hrp)
     local char = LocalPlayer.Character
@@ -1014,7 +1017,14 @@ local function StandUpFromSeat(seat, hum, hrp)
             hrp.Anchored = false
             hrp.AssemblyLinearVelocity = Vector3.zero
             hrp.AssemblyAngularVelocity = Vector3.zero
-            hrp.CFrame = hrp.CFrame + Vector3.new(0, 25, 0)
+            local lifted = hrp.CFrame + Vector3.new(0, 25, 0)
+            if lifted.Position.Y < WATER_HOLD_Y then
+                lifted = lifted + Vector3.new(0, WATER_HOLD_Y - lifted.Position.Y, 0)
+            end
+            hrp.CFrame = lifted
+            if _G.AutoLeviathanFull then
+                HoldCFrame = lifted
+            end
         end)
     end
     return true
@@ -1052,6 +1062,8 @@ local function _tp(targetPos, abortCheck, allowNavigationOwner)
     end
     HoldCFrame = nil
     LiveHoldFn = nil
+    TpSerial = TpSerial + 1
+    local mySerial = TpSerial
     if not liveTarget then
         local h2 = select(2, GetCharacterParts())
         if not h2 then
@@ -1076,18 +1088,19 @@ local function _tp(targetPos, abortCheck, allowNavigationOwner)
         return (seat.Position - tgt.Position).Magnitude <= 40
     end
     local _, _, humPre = GetCharacterParts()
-    if humPre and humPre.SeatPart and SeatNearTarget(humPre.SeatPart) then
+    if humPre and humPre.SeatPart and SeatAttached(humPre) and SeatNearTarget(humPre.SeatPart) then
         return true
     end
     local _, _, humS = GetCharacterParts()
-    if humS and (humS.Sit or humS.SeatPart ~= nil) then
+    if humS and (humS.Sit or SeatAttached(humS)) then
         StandUpFromSeat(humS.SeatPart, humS, myHRP)
         task.wait(0.2)
+        HoldCFrame = nil
     end
     local part = GetTweenPart()
     part.CFrame = myHRP.CFrame
     NoClip(true)
-    local tweenSpeed = _G.PlayerTweenSpeed or 140
+    local tweenSpeed = _G.PlayerTweenSpeed or 185
     if CurrentTween then
         pcall(function()
             CurrentTween:Cancel()
@@ -1112,9 +1125,10 @@ local function _tp(targetPos, abortCheck, allowNavigationOwner)
     local connection
     connection = RunService.Stepped:Connect(function(_, deltaTime)
         local dt = deltaTime or (1 / 60)
-        if NavigationOwner and not allowNavigationOwner then
+        if (NavigationOwner and not allowNavigationOwner) or TpSerial ~= mySerial or _G.StopTween then
             aborted = true
             if tween then tween:Cancel() end
+            return
         end
         local curChar = LocalPlayer.Character
         local curHum = curChar and curChar:FindFirstChildOfClass("Humanoid")
@@ -1125,7 +1139,7 @@ local function _tp(targetPos, abortCheck, allowNavigationOwner)
                 tween:Cancel()
             end
         else
-            if not seatedStop and curHum.SeatPart ~= nil then
+            if not seatedStop and SeatAttached(curHum, curHRP) then
                 seatedStop = true
                 arrived = true
                 if tween then
@@ -1134,7 +1148,10 @@ local function _tp(targetPos, abortCheck, allowNavigationOwner)
             end
             if not seatedStop then
                 if liveTarget then
-                    local tgt = liveTarget()
+                    local okT, tgt = pcall(liveTarget)
+                    if not okT then
+                        tgt = nil
+                    end
                     if tgt and tgt.Position.Y < 0 then
                         aborted = true
                         if tween then
@@ -1155,11 +1172,7 @@ local function _tp(targetPos, abortCheck, allowNavigationOwner)
                 if not aborted then
                     curHRP.CFrame = part.CFrame
                     curHRP.AssemblyLinearVelocity = Vector3.zero
-                    for _, p in ipairs(curChar:GetDescendants()) do
-                        if p:IsA("BasePart") then
-                            p.CanCollide = false
-                        end
-                    end
+                    SetCharCollide(curChar, false)
                 end
             end
         end
@@ -1200,8 +1213,15 @@ local function _tp(targetPos, abortCheck, allowNavigationOwner)
     if tween and CurrentTween == tween then
         CurrentTween = nil
     end
-    Tweening = false
-    TpActive = false
+    if tween and not seatedStop and tween.PlaybackState ~= Enum.PlaybackState.Completed then
+        aborted = true
+    end
+    if TpSerial ~= mySerial then
+        aborted = true
+    else
+        Tweening = false
+        TpActive = false
+    end
     if not aborted and not seatedStop then
         if liveTarget then
             LiveHoldFn = liveTarget
@@ -1214,11 +1234,38 @@ local function _tp(targetPos, abortCheck, allowNavigationOwner)
     return not aborted
 end
 function HoverSpeedNow()
-    return _G.PlayerTweenSpeed or 140
+    return _G.PlayerTweenSpeed or 185
 end
 local function ClearHover()
     HoldCFrame = nil
     LiveHoldFn = nil
+end
+_G.RJR_ClearHover = ClearHover
+_G.RJR_HoverState = function()
+    return HoldCFrame, LiveHoldFn ~= nil, AttackModel, TpActive
+end
+WATER_TRIGGER_Y = 3
+WATER_MIN_Y = 15
+WATER_HOLD_Y = 60
+function AboveWater(cf)
+    if cf and cf.Position.Y < WATER_MIN_Y then
+        return cf + Vector3.new(0, WATER_MIN_Y - cf.Position.Y, 0)
+    end
+    return cf
+end
+function ReleaseFightHold(standFn)
+    if standFn and LiveHoldFn ~= standFn and AttackStandFn ~= standFn then
+        return
+    end
+    AttackModel, AttackStandFn, FightTarget = nil, nil, nil
+    LiveHoldFn = nil
+    local _, hrp = GetCharacterParts()
+    if hrp then
+        HoldCFrame = CFrame.new(hrp.Position.X, math.max(hrp.Position.Y, WATER_HOLD_Y), hrp.Position.Z)
+            * (hrp.CFrame - hrp.CFrame.Position)
+    else
+        HoldCFrame = nil
+    end
 end
 RunService.Heartbeat:Connect(function(dt)
     if _G.StopTween or NavigationOwner == "set-spawn" or NavigationOwner == "home-return" then
@@ -1228,7 +1275,7 @@ RunService.Heartbeat:Connect(function(dt)
     if not hrp then
         return
     end
-    if hum and hum.SeatPart ~= nil then
+    if hum and SeatAttached(hum, hrp) then
         return
     end
     if TpActive then
@@ -1238,39 +1285,40 @@ RunService.Heartbeat:Connect(function(dt)
         return
     end
     local goal = nil
+    local hadSource = false
     if AttackModel then
         if not AttackModel.Parent then
             AttackModel, AttackStandFn = nil, nil
         else
+            hadSource = true
             local ok, cf = pcall(AttackStandFn)
-            if ok and cf and cf.Position.Y < 0 then
-                cf = nil
-                AttackModel, AttackStandFn = nil, nil
-            end
             if ok and cf then
-                goal = cf
+                goal = AboveWater(cf)
                 if FightTarget then
-                    FightTarget.CF = cf
+                    FightTarget.CF = goal
                     FightTarget.At = os.clock()
                 end
             end
         end
     end
     if not goal and LiveHoldFn then
+        hadSource = true
         local ok, cf = pcall(LiveHoldFn)
         if ok and cf then
-            if cf.Position.Y < 0 then
-                ClearHover()
-                return
-            end
-            goal = cf
+            goal = AboveWater(cf)
         end
     end
-    if not goal then
-        goal = HoldCFrame
-        if goal and goal.Position.Y < 0 then
-            ClearHover()
-            return
+    if not goal and HoldCFrame then
+        goal = AboveWater(HoldCFrame)
+    end
+    if not goal and _G.AutoLeviathanFull and hum and hum.Health > 0 then
+        local y = hrp.Position.Y
+        local inWater = hum:GetState() == Enum.HumanoidStateType.Swimming
+            or (y < WATER_TRIGGER_Y and hum.FloorMaterial == Enum.Material.Air)
+        if inWater or hadSource then
+            local holdY = inWater and math.max(y, WATER_HOLD_Y) or y
+            goal = CFrame.new(hrp.Position.X, holdY, hrp.Position.Z) * (hrp.CFrame - hrp.CFrame.Position)
+            HoldCFrame = goal
         end
     end
     if not goal then
@@ -1281,14 +1329,7 @@ RunService.Heartbeat:Connect(function(dt)
     end
     hrp.AssemblyLinearVelocity = Vector3.zero
     hrp.AssemblyAngularVelocity = Vector3.zero
-    local char = LocalPlayer.Character
-    if char then
-        for _, p in ipairs(char:GetDescendants()) do
-            if p:IsA("BasePart") then
-                p.CanCollide = false
-            end
-        end
-    end
+    SetCharCollide(LocalPlayer.Character, false)
     local dist = (goal.Position - hrp.Position).Magnitude
     if dist <= 3 then
         hrp.CFrame = goal
@@ -1297,8 +1338,43 @@ RunService.Heartbeat:Connect(function(dt)
         hrp.CFrame = hrp.CFrame:Lerp(goal, step / dist)
     end
 end)
+do
+    local WaterPad = nil
+    local WATER_SURFACE_Y = 0
+    RunService.Heartbeat:Connect(function()
+        local _, hrp, hum = GetCharacterParts()
+        if not _G.AutoLeviathanFull or not hrp or not hum or hum.Health <= 0 then
+            if WaterPad then
+                WaterPad.CanCollide = false
+            end
+            return
+        end
+        if not WaterPad or not WaterPad.Parent then
+            WaterPad = Instance.new("Part")
+            WaterPad.Name = "RJR_WaterPad"
+            WaterPad.Size = Vector3.new(30, 2, 30)
+            WaterPad.Anchored = true
+            WaterPad.CanTouch = false
+            WaterPad.CastShadow = false
+            WaterPad.Transparency = 1
+            WaterPad.Parent = workspace
+        end
+        local pos = hrp.Position
+        local seated = SeatAttached(hum, hrp)
+        WaterPad.CFrame = CFrame.new(pos.X, WATER_SURFACE_Y - 1, pos.Z)
+        WaterPad.CanCollide = (not seated) and pos.Y <= WATER_SURFACE_Y + WATER_MIN_Y
+        if not seated and not TpActive and pos.Y < WATER_SURFACE_Y - 3 then
+            hrp.AssemblyLinearVelocity = Vector3.zero
+            hrp.CFrame = CFrame.new(pos.X, WATER_MIN_Y, pos.Z) * (hrp.CFrame - hrp.CFrame.Position)
+            if not HoldCFrame and not LiveHoldFn and not AttackModel then
+                HoldCFrame = hrp.CFrame
+            end
+        end
+    end)
+end
 local function StopTweenAll()
     _G.StopTween = true
+    TpSerial = TpSerial + 1
     if CurrentTween then
         pcall(function()
             CurrentTween:Cancel()
@@ -1383,7 +1459,7 @@ _G.RJR_BreakPhantomSeat = function(seat)
     end
     task.wait(0.15)
     local _, _, hum2 = GetCharacterParts()
-    return hum2 == nil or (not hum2.Sit and hum2.SeatPart == nil)
+    return hum2 == nil or not SeatAttached(hum2)
 end
 end
 local function CheckItem(Item, Mode)
@@ -1463,23 +1539,109 @@ function HasDragonstormEquipped()
     return tool ~= nil and tool.Name == "Dragonstorm"
 end
 local RJR_AimBegin, RJR_AimEndSoon
-function Skill_Auto(Key)
-    local code = Enum.KeyCode[tostring(Key):upper()]
-    if not code then return end
-    if RJR_AimBegin then RJR_AimBegin(AttackModel) end
-    local ok, err = pcall(function()
-        VirtualInputManager:SendKeyEvent(true, code, false, game)
-        task.wait(0.3)
+CombatAPI.SkillKeyHold = 0.1
+CombatAPI.DirectKeys = { Z = true, X = true, C = true, V = true, F = true }
+function CombatAPI.GameGlobal()
+    if CombatAPI.GlobalMod then
+        return CombatAPI.GlobalMod
+    end
+    local mod = RS:FindFirstChild("Global")
+    if not mod then
+        return nil
+    end
+    local ok, g = pcall(require, mod)
+    if ok and type(g) == "table" then
+        CombatAPI.GlobalMod = g
+        return g
+    end
+    return nil
+end
+function CombatAPI.CastDirect(key, hold)
+    local name = typeof(key) == "EnumItem" and key.Name or (type(key) == "string" and key:upper())
+    if not name or not CombatAPI.DirectKeys[name] then
+        return false
+    end
+    local char = LocalPlayer.Character
+    local tool = char and char:FindFirstChildOfClass("Tool")
+    if not tool or type(debug) ~= "table" or type(debug.getupvalue) ~= "function" then
+        return false
+    end
+    local g = CombatAPI.GameGlobal()
+    local casFunc = g and g.casFunc
+    if type(casFunc) ~= "function" then
+        return false
+    end
+    local checked, owner = pcall(debug.getupvalue, casFunc, 1)
+    if not checked or owner ~= tool then
+        return false
+    end
+    local code = Enum.KeyCode[name]
+    local changed = Instance.new("BindableEvent")
+    local input = {
+        KeyCode = code,
+        UserInputState = Enum.UserInputState.Begin,
+        Changed = changed.Event,
+        Position = Vector2.zero,
+    }
+    local failed = false
+    task.spawn(function()
+        if not pcall(casFunc, "DevilFruit", Enum.UserInputState.Begin, input, code) then
+            failed = true
+        end
+        changed:Destroy()
     end)
-    pcall(function() VirtualInputManager:SendKeyEvent(false, code, false, game) end)
-    if RJR_AimEndSoon then RJR_AimEndSoon(0.6) end
-    if not ok then error(err) end
+    task.wait(tonumber(hold) or CombatAPI.SkillKeyHold)
+    input.UserInputState = Enum.UserInputState.End
+    changed:Fire("UserInputState")
+    return not failed
+end
+function CombatAPI.SendKey(key, hold)
+    local valid, code = pcall(function()
+        return typeof(key) == "EnumItem" and key or Enum.KeyCode[tostring(key):upper()]
+    end)
+    if not valid or not code then
+        return false
+    end
+    pcall(function()
+        local focused = game:GetService("UserInputService"):GetFocusedTextBox()
+        if focused then
+            focused:ReleaseFocus(false)
+        end
+    end)
+    local ok = pcall(function()
+        VirtualInputManager:SendKeyEvent(true, code, false, game)
+        task.wait(tonumber(hold) or CombatAPI.SkillKeyHold)
+    end)
+    pcall(function()
+        VirtualInputManager:SendKeyEvent(false, code, false, game)
+    end)
+    return ok
+end
+function CombatAPI.StillCasting()
+    local g = CombatAPI.GameGlobal()
+    return g ~= nil and g.busy and true or false
+end
+function CombatAPI.Cast(key, target, hold)
+    if RJR_AimBegin then
+        RJR_AimBegin(target or AttackModel)
+    end
+    if not CombatAPI.CastDirect(key, hold or CombatAPI.SkillKeyHold) then
+        CombatAPI.SendKey(key, hold or CombatAPI.SkillKeyHold)
+    end
+    if RJR_AimEndSoon then
+        RJR_AimEndSoon(0.6, true)
+    end
+end
+function Skill_Auto(Key)
+    CombatAPI.Cast(Key, AttackModel)
 end
 do
     local SkillOrder = {"Melee", "Sword", "Blox Fruit", "Gun"}
     local SkillVars = {Melee="SkillMelee", Sword="SkillSword", ["Blox Fruit"]="SkillFruit", Gun="SkillGun"}
     local lastFruitAt = 0
-    local FruitFallbackTarget, FruitFallbackAt = nil, 0
+    local SkillNodeCache = setmetatable({}, { __mode = "k" })
+    local SkillCastAt = {}
+    local LastSkillScan, LastAllWeapon = 0, 0
     local function ToolOf(tip)
         local function scan(container)
             if not container then return nil end
@@ -1505,175 +1667,212 @@ do
         end
         return false
     end
-    local function SkillFrameReady(frame)
-        local title = frame:FindFirstChild("Title")
-        local cd = frame:FindFirstChild("Cooldown")
-        if not title or not cd then return false end
-        local white = title.TextColor3 == Color3.new(1, 1, 1)
-        local empty = cd.Size == UDim2.new(0, 0, 1, -1) or cd.Size == UDim2.new(1, 0, 1, -1)
-        return white and empty
+    local function CoolReady(cooldown)
+        local ok, scale = pcall(function()
+            return cooldown.Size.X.Scale
+        end)
+        if not ok or scale == nil then
+            return false
+        end
+        if scale == 0 then
+            return true
+        end
+        if scale <= 0.4 then
+            local data = LocalPlayer:FindFirstChild("Data")
+            local race = data and data:FindFirstChild("Race")
+            if race and race.Value == "Ghoul" then
+                local ok2, left = pcall(function()
+                    local hud = LocalPlayer.PlayerGui.Main.BottomHUDList.UniversalContextButtons
+                    return tonumber(hud.BoundActionRaceAbility.CooldownLabel.Text)
+                end)
+                if ok2 and left and left >= 22 then
+                    return true
+                end
+            end
+        end
+        return false
     end
-    local function FindReadySkill(tip)
-        local tool = ToolOf(tip)
-        if not tool then return nil end
-        local pg = LocalPlayer:FindFirstChild("PlayerGui")
-        local main = pg and pg:FindFirstChild("Main")
-        local ui = main and main:FindFirstChild("Skills")
-        if not ui then return nil end
-        local holder = ui:FindFirstChild(tool.Name)
-        if not holder then
-            local _, _, hum = GetCharacterParts()
-            if hum and not hum.Sit then hum:EquipTool(tool); return "prep", tool end
+    local function SkillNodes(btn)
+        local nodes = SkillNodeCache[btn]
+        if nodes and nodes.cooldown and nodes.cooldown.Parent then
+            return nodes
+        end
+        local cd = btn:FindFirstChild("Cooldown", true)
+        local lv = btn:FindFirstChild("Level")
+        nodes = (cd and lv) and { cooldown = cd, level = lv } or nil
+        SkillNodeCache[btn] = nodes
+        return nodes
+    end
+    local function ReadySkill(container, char, backpack, now)
+        local item = char:FindFirstChild(container.Name)
+            or (backpack and backpack:FindFirstChild(container.Name))
+        if not item or not item:IsA("Tool") then
             return nil
         end
-        for _, frame in ipairs(holder:GetChildren()) do
-            if frame:IsA("Frame") and frame.Name ~= "Template" then
-                local title = frame:FindFirstChild("Title")
-                local transformed = title and string.find(title.Text, "Transformation")
-                if not transformed and not string.find(frame.Name, "Transformation")
-                    and Allowed(tip, frame.Name) and SkillFrameReady(frame) then
-                    return frame.Name, tool
-                end
-            end
+        local tip = item.ToolTip
+        if not HasSkills(tip) then
+            return nil
         end
-    end
-CombatAPI.TargetPart = function(model, root)
-    if not model or not model.Parent then return nil end
-    local candidates = {
-        "Leviathan Segment", "Hitbox", "Engine", "VehicleSeat", "Mast",
-        "Hull", "RootPart", "HumanoidRootPart", "Head", "Torso", "UpperTorso",
-        "LowerTorso", "MainPart", "Body", "Core"
-    }
-    for _, name in ipairs(candidates) do
-        local part = model:FindFirstChild(name, true)
-        if part and part:IsA("BasePart") and part.Parent then return part end
-    end
-    if root and root.Parent and root:IsA("BasePart") then return root end
-    local primary = model.PrimaryPart
-    if primary and primary.Parent then return primary end
-    local first = model:FindFirstChildWhichIsA("BasePart", true)
-    if first and first.Parent then return first end
-    return nil
-end
-    CombatAPI.Skills = function()
-        if SkillCoolDown or NavigationOwner or not _G.AutoLeviathanFull then return end
-        local target = AttackModel
-        if not target or not target.Parent then return end
-        SkillCoolDown = true
-        local ok, err = pcall(function()
-            for _, tip in ipairs(SkillOrder) do
-                if HasSkills(tip) then
-                    local key, tool = FindReadySkill(tip)
-                    if key == "prep" then return end
-                    if key then
-                        local char, _, hum = GetCharacterParts()
-                        if tool and hum and not hum.Sit then
-                            if tool.Parent ~= char then hum:EquipTool(tool); task.wait(0.05) end
-                            if not _G.AutoLeviathanFull or NavigationOwner or AttackModel ~= target or not target.Parent then return end
-                            char = LocalPlayer.Character
-                            if char and char:FindFirstChildOfClass("Tool") == tool and Allowed(tip, key) then
-                                Skill_Auto(key)
-                                return
-                            end
+        for _, btn in ipairs(container:GetChildren()) do
+            if btn:IsA("GuiObject") and Allowed(tip, btn.Name) then
+                local lastCast = SkillCastAt[container.Name .. btn.Name] or 0
+                if now - lastCast >= 0.15 then
+                    local nodes = SkillNodes(btn)
+                    if nodes and CoolReady(nodes.cooldown) then
+                        local lvlOk = true
+                        local levelText = nodes.level.Text
+                        if levelText ~= "" then
+                            local num = tonumber(levelText:match("%d+"))
+                            local itemLevel = item:FindFirstChild("Level")
+                            lvlOk = num ~= nil and itemLevel ~= nil and num <= itemLevel.Value
+                        end
+                        if lvlOk then
+                            return btn.Name
                         end
                     end
                 end
+            end
+        end
+        return nil
+    end
+    local function WaitEquipped(tool, timeout)
+        local deadline = os.clock() + (timeout or 0.4)
+        local stableSince = nil
+        repeat
+            local char = LocalPlayer.Character
+            local equipped = char and char:FindFirstChildOfClass("Tool")
+            if equipped == tool then
+                stableSince = stableSince or os.clock()
+                if os.clock() - stableSince >= 0.1 then
+                    return true
+                end
+            else
+                stableSince = nil
+            end
+            task.wait()
+        until os.clock() >= deadline
+        local char = LocalPlayer.Character
+        return char ~= nil and char:FindFirstChildOfClass("Tool") == tool
+    end
+    local function CastOn(containerName, key, target)
+        if target and target.Name == "Terrorshark" then
+            return
+        end
+        local char = LocalPlayer.Character
+        if not char then
+            return
+        end
+        local tool = char:FindFirstChild(containerName)
+        if not tool then
+            local backpack = LocalPlayer:FindFirstChild("Backpack")
+            tool = backpack and backpack:FindFirstChild(containerName)
+            local hum = char:FindFirstChildOfClass("Humanoid")
+            if tool and hum and not SeatAttached(hum) then
+                pcall(function()
+                    hum:EquipTool(tool)
+                end)
+            end
+        end
+        if not tool or not WaitEquipped(tool, 0.4) then
+            return
+        end
+        if not _G.AutoLeviathanFull or NavigationOwner or AttackModel ~= target or not target.Parent then
+            return
+        end
+        CombatAPI.Cast(key, target)
+    end
+    CombatAPI.TargetPart = function(model, root)
+        if not model or not model.Parent then return nil end
+        for _, name in ipairs({"Hitbox11", "Leviathan Segment", "Hitbox", "Engine"}) do
+            local part = model:FindFirstChild(name)
+            if part and part:IsA("BasePart") then return part end
+        end
+        return root or model:FindFirstChild("HumanoidRootPart") or model:FindFirstChild("RootPart")
+            or model.PrimaryPart or model:FindFirstChild("Head")
+    end
+    CombatAPI.Skills = function()
+        if SkillCoolDown then return end
+        if NavigationOwner then return end
+        if not _G.AutoLeviathanFull then return end
+        local target = AttackModel
+        if not target or not target.Parent or target.Name == "Terrorshark" then return end
+        local now = os.clock()
+        if now - LastSkillScan < 0.06 then return end
+        LastSkillScan = now
+        local pg = LocalPlayer:FindFirstChild("PlayerGui")
+        local mainGui = pg and pg:FindFirstChild("Main")
+        local skills = mainGui and mainGui:FindFirstChild("Skills")
+        if not skills then return end
+        local char, _, hum = GetCharacterParts()
+        if not char or not hum then return end
+        if SeatAttached(hum) then return end
+        local backpack = LocalPlayer:FindFirstChild("Backpack")
+        local equipped = char:FindFirstChildOfClass("Tool")
+        local pickName, pickKey = nil, nil
+        for _, container in ipairs(skills:GetChildren()) do
+            local key = ReadySkill(container, char, backpack, now)
+            if key then
+                if equipped and container.Name == equipped.Name then
+                    pickName, pickKey = container.Name, key
+                    break
+                elseif not pickName then
+                    pickName, pickKey = container.Name, key
+                end
+            end
+        end
+        if not pickName then
+            if now - LastAllWeapon >= 10 then
+                LastAllWeapon = now
+                for _, tip in ipairs(SkillOrder) do
+                    if HasSkills(tip) then
+                        local tool = ToolOf(tip)
+                        if tool and tool.Parent ~= char then
+                            pcall(function()
+                                hum:EquipTool(tool)
+                            end)
+                            task.wait()
+                        end
+                    end
+                end
+            end
+            return
+        end
+        SkillCastAt[pickName .. pickKey] = now
+        SkillCoolDown = true
+        task.spawn(function()
+            local ok, err = pcall(CastOn, pickName, pickKey, target)
+            SkillCoolDown = false
+            if not ok then
+                warn("[Leviathan] skill cast: " .. tostring(err))
             end
         end)
-        SkillCoolDown = false
-        if not ok then error(err) end
     end
-CombatAPI.FruitM1 = function()
-    if not _G.FruitM1 or not _G.AutoLeviathanFull or NavigationOwner or SkillCoolDown then return end
-    local now = os.clock()
-    if now - lastFruitAt < 0.01 then return end
-    local char, root, hum = GetCharacterParts()
-    if not char or not root or not hum or hum.Health <= 0 or hum.Sit or hum.SeatPart then return end
-
-    local model = AttackModel
-    if not model or not model.Parent then
-        if FruitFallbackTarget and FruitFallbackTarget.Parent and (os.clock() - FruitFallbackAt) < 0.2 then
-            model = FruitFallbackTarget
-        else
-            -- Universal fallback: find nearest valid sea-event target
-            local best, bestDist = nil, 600
-        local folders = {workspace:FindFirstChild("Enemies"), workspace:FindFirstChild("SeaBeasts"),
-            workspace:FindFirstChild("Boats"), workspace:FindFirstChild("Characters")}
-        for _, folder in ipairs(folders) do
-            if folder then
-                for _, m in ipairs(folder:GetChildren()) do
-                    if m ~= char and m.Parent then
-                        local r = CombatAPI.TargetPart(m, nil)
-                        if r and r.Parent then
-                            local d = (r.Position - root.Position).Magnitude
-                            if d < bestDist then
-                                -- alive check
-                                local h = m:FindFirstChildOfClass("Humanoid")
-                                local hp = m:FindFirstChild("Health")
-                                local alive = true
-                                if h and typeof(h.Health) == "number" and h.Health <= 0 then alive = false end
-                                if hp and (hp:IsA("NumberValue") or hp:IsA("IntValue")) and hp.Value <= 0 then alive = false end
-                                -- skip player-owned boats
-                                local owner = m:FindFirstChild("Owner")
-                                if owner and owner.Value ~= nil then
-                                    if tostring(owner.Value) == tostring(LocalPlayer.Name) or tostring(owner.Value) == tostring(LocalPlayer.UserId) then
-                                        alive = false
-                                    end
-                                end
-                                if alive then best = m; bestDist = d end
-                            end
-                        end
-                    end
-                end
-            end
+    CombatAPI.FruitM1 = function()
+        if not _G.FruitM1 or not _G.AutoLeviathanFull or NavigationOwner or SkillCoolDown then return end
+        local now = os.clock()
+        if now - lastFruitAt < 0.05 then return end
+        local model = AttackModel
+        local char, root, hum = GetCharacterParts()
+        if not model or not model.Parent or not root or not hum or hum.Health <= 0 or SeatAttached(hum, root) then return end
+        local target = CombatAPI.TargetPart(model)
+        if not target or not target.Parent then return end
+        local delta = target.Position - root.Position
+        if delta.Magnitude < 0.001 or delta.Magnitude > 450 then return end
+        local tool = ToolOf("Blox Fruit")
+        if not tool then return end
+        lastFruitAt = now
+        local remote = tool:FindFirstChild("LeftClickRemote")
+        if not remote then
+            local event = tool:FindFirstChild("RemoteEvent")
+            if event and event:IsA("RemoteEvent") then event:FireServer(target.Position); return end
+            local fn = tool:FindFirstChild("RemoteFunction")
+            if fn and fn:IsA("RemoteFunction") then fn:InvokeServer("TAP") end
+            return
         end
-        -- also direct workspace children (ship sea events)
-        for _, m in ipairs(workspace:GetChildren()) do
-            if m:IsA("Model") and m ~= char and m.Parent then
-                local r = CombatAPI.TargetPart(m, nil)
-                if r and r.Parent then
-                    local d = (r.Position - root.Position).Magnitude
-                    if d < bestDist then
-                        local h = m:FindFirstChildOfClass("Humanoid")
-                        local hp = m:FindFirstChild("Health")
-                        local alive = true
-                        if h and typeof(h.Health) == "number" and h.Health <= 0 then alive = false end
-                        if hp and (hp:IsA("NumberValue") or hp:IsA("IntValue")) and hp.Value <= 0 then alive = false end
-                        local owner = m:FindFirstChild("Owner")
-                        if owner and owner.Value ~= nil then
-                            if tostring(owner.Value) == tostring(LocalPlayer.Name) or tostring(owner.Value) == tostring(LocalPlayer.UserId) then
-                                alive = false
-                            end
-                        end
-                        if alive then best = m; bestDist = d end
-                    end
-                end
-            end
-        end
-        model = best
-        if model then FruitFallbackTarget = model; FruitFallbackAt = os.clock() end
+        if tool.Name == "Mammoth-Mammoth" then remote:FireServer(target.Position); return end
+        local dir = delta.Unit
+        remote:FireServer(Vector3.new(dir.X, dir.Y, dir.Z), 1, true)
     end
-    if not model or not model.Parent then return end
-
-    local target = CombatAPI.TargetPart(model, nil)
-    if not target or not target.Parent then return end
-    local delta = target.Position - root.Position
-    if delta.Magnitude < 0.001 or delta.Magnitude > 1000 then return end
-    local tool = ToolOf("Blox Fruit")
-    if not tool then return end
-    lastFruitAt = now
-    local remote = tool:FindFirstChild("LeftClickRemote")
-    if not remote then
-        local event = tool:FindFirstChild("RemoteEvent")
-        if event and event:IsA("RemoteEvent") then event:FireServer(target.Position); return end
-        local fn = tool:FindFirstChild("RemoteFunction")
-        if fn and fn:IsA("RemoteFunction") then fn:InvokeServer("TAP") end
-        return
-    end
-    if tool.Name == "Mammoth-Mammoth" then remote:FireServer(target.Position); return end
-    local dir = delta.Unit
-    remote:FireServer(Vector3.new(dir.X, dir.Y, dir.Z), 1, true)
-end
 end
 local function CoolDown_Auto()
     return CombatAPI.Skills()
@@ -1764,71 +1963,27 @@ local AttackHitCache, AttackHitOrigin, AttackHitAt
 function Attack_BuildHitList(character, origin)
     local now = os.clock()
     if AttackHitCache and AttackHitOrigin
-        and (now - AttackHitAt) < 0.05
+        and (now - AttackHitAt) < 0.1
         and (origin - AttackHitOrigin).Magnitude < 40 then
         return AttackHitCache
     end
     local hitList = AttackHitCache or {}
     table.clear(hitList)
-    local seen = {}
-    local function addModel(model, maxDist)
-        if not model or model == character or not model.Parent or seen[model] then return end
-        seen[model] = true
-        local root = model:FindFirstChild("HumanoidRootPart") or model:FindFirstChild("RootPart")
-            or model:FindFirstChild("Leviathan Segment") or model:FindFirstChild("Engine")
-            or model:FindFirstChild("VehicleSeat") or model.PrimaryPart
-            or model:FindFirstChildWhichIsA("BasePart", true)
-        if not root or not root:IsA("BasePart") then return end
-        local dist = (root.Position - origin).Magnitude
-        if dist > maxDist then return end
-        local hum = model:FindFirstChildOfClass("Humanoid")
-        local hp = model:FindFirstChild("Health")
-        if hum and typeof(hum.Health) == "number" and hum.Health <= 0 then return end
-        if hp and (hp:IsA("NumberValue") or hp:IsA("IntValue")) and hp.Value <= 0 then return end
-        local owner = model:FindFirstChild("Owner")
-        if owner and owner.Value ~= nil then
-            if tostring(owner.Value) == tostring(LocalPlayer.Name) or tostring(owner.Value) == tostring(LocalPlayer.UserId) then
-                return
-            end
-        end
-        for _, part in ipairs(model:GetDescendants()) do
-            if part:IsA("BasePart") and part.Parent then
-                hitList[#hitList + 1] = {model, part}
-            end
-        end
-    end
-
-    local folders = {
-        {f = workspace:FindFirstChild("Enemies"), d = 2500},
-        {f = workspace:FindFirstChild("SeaBeasts"), d = 4000},
-        {f = workspace:FindFirstChild("Boats"), d = 3500},
-        {f = workspace:FindFirstChild("Characters"), d = 300},
-    }
-    for _, e in ipairs(folders) do
-        if e.f then
-            for _, model in ipairs(e.f:GetChildren()) do
-                addModel(model, e.d)
-            end
-        end
-    end
-    for _, child in ipairs(workspace:GetChildren()) do
-        if child:IsA("Model") and child ~= character then
-            addModel(child, 5000)
-        end
-    end
-    -- priority AttackModel
-    if AttackModel and AttackModel.Parent and AttackModel ~= character then
-        local pm = AttackModel
-        if not seen[pm] then
-            seen[pm] = true
-            local plist = {}
-            for _, part in ipairs(pm:GetDescendants()) do
-                if part:IsA("BasePart") and part.Parent then
-                    plist[#plist + 1] = {pm, part}
+    local folders = {workspace:FindFirstChild("Enemies"), workspace:FindFirstChild("Characters")}
+    for _, folder in ipairs(folders) do
+        if folder then
+            for _, model in ipairs(folder:GetChildren()) do
+                if model ~= character then
+                    local root = model:FindFirstChild("HumanoidRootPart")
+                    local hum = model:FindFirstChild("Humanoid")
+                    if root and hum and hum.Health > 0 and (root.Position - origin).Magnitude <= 60 then
+                        for _, part in ipairs(model:GetChildren()) do
+                            if part:IsA("BasePart") then
+                                hitList[#hitList + 1] = {model, part}
+                            end
+                        end
+                    end
                 end
-            end
-            for i = #plist, 1, -1 do
-                table.insert(hitList, 1, plist[i])
             end
         end
     end
@@ -1853,10 +2008,6 @@ function Attack_GetSeed()
     return AttackSeedCache or 1
 end
 function Attack_Auto()
-    local c, h, hd = GetCharacterParts()
-    if c then Character = c end
-    if h then HRP = h end
-    if hd then HD = hd end
     if not Character or not HRP or not HD then
         return
     end
@@ -1884,7 +2035,7 @@ function Attack_Auto()
         end
         AttackRegisterAttack:FireServer()
         local primaryModel = hitList[1][1]
-        local head = CombatAPI.TargetPart(primaryModel, nil)
+        local head = primaryModel and primaryModel:FindFirstChild("Head")
         if not head then
             return
         end
@@ -2527,7 +2678,7 @@ local function IsSittingOn(seat)
     if not hum or not seat or not seat.Parent then
         return false
     end
-    return hum.SeatPart == seat
+    return hum.SeatPart == seat and SeatAttached(hum)
 end
 local function IsOnBoat()
     local _, _, hum = GetCharacterParts()
@@ -2542,16 +2693,46 @@ local function Unseat()
     AttackModel = nil
     AttackStandFn = nil
     FightTarget = nil
+    do
+        local _, hrp0, hum0 = GetCharacterParts()
+        if hum0 and SeatAttached(hum0, hrp0) then
+            pcall(function()
+                VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.Space, false, game)
+                task.wait()
+                VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.Space, false, game)
+            end)
+            local JumpStart = os.clock()
+            while os.clock() - JumpStart < 2 and hum0.SeatPart ~= nil do
+                pcall(function()
+                    hum0.Jump = true
+                end)
+                task.wait(0.1)
+            end
+            if hum0.SeatPart == nil then
+                local _, hrpJ = GetCharacterParts()
+                if hrpJ and _G.AutoLeviathanFull then
+                    HoldCFrame = CFrame.new(hrpJ.Position.X, math.max(hrpJ.Position.Y + 5, WATER_HOLD_Y), hrpJ.Position.Z)
+                        * (hrpJ.CFrame - hrpJ.CFrame.Position)
+                end
+                return true
+            end
+        end
+    end
     for _ = 1, 3 do
         local _, hrp, hum = GetCharacterParts()
-        if not hum or (not hum.Sit and hum.SeatPart == nil) then
+        if not hum or not SeatAttached(hum, hrp) then
+            if hum and hum.Sit then
+                pcall(function()
+                    hum.Sit = false
+                end)
+            end
             return true
         end
         StandUpFromSeat(hum.SeatPart, hum, hrp)
         local UnseatStart = os.clock()
         while os.clock() - UnseatStart < 2 do
             local _, _, hum2 = GetCharacterParts()
-            if hum2 and (hum2.Sit or hum2.SeatPart ~= nil) then
+            if hum2 and SeatAttached(hum2) then
                 pcall(function()
                     hum2.Sit = false
                     hum2.PlatformStand = false
@@ -2584,7 +2765,7 @@ local function BoardSeat(seat, timeout)
             return false
         end
         local _, hrp, hum = GetCharacterParts()
-        if hum and hum.SeatPart == seat then
+        if hum and hum.SeatPart == seat and SeatAttached(hum, hrp) then
             ClearHover()
             _G.RJR_BoardStall = nil
             return true
@@ -2594,7 +2775,7 @@ local function BoardSeat(seat, timeout)
             _G.RJR_BoardStall = nil
             return false, true
         end
-        if hum and (hum.Sit or hum.SeatPart ~= nil) then
+        if hum and SeatAttached(hum, hrp) then
             Unseat()
             task.wait(0.3)
         end
@@ -2622,7 +2803,7 @@ local function BoardSeat(seat, timeout)
                         return true
                     end
                     local _, _, humNow = GetCharacterParts()
-                    if humNow ~= nil and humNow.SeatPart ~= nil then
+                    if humNow ~= nil and SeatAttached(humNow) then
                         return true
                     end
                     return SeatHeldByOtherPlayer(seat, humNow)
@@ -2646,14 +2827,14 @@ local function ForceUnseat(Seconds)
     local Deadline = os.clock() + (Seconds or 10)
     while _G.AutoLeviathanFull and os.clock() < Deadline do
         local _, _, hum = GetCharacterParts()
-        if not hum or (not hum.Sit and hum.SeatPart == nil) then
+        if not hum or not SeatAttached(hum) then
             return true
         end
         Unseat()
         task.wait(0.3)
     end
     local _, _, hum = GetCharacterParts()
-    return hum == nil or (not hum.Sit and hum.SeatPart == nil)
+    return hum == nil or not SeatAttached(hum)
 end
 local function BoardSeatRetry(seat, timeout, attempts)
     attempts = attempts or 3
@@ -2696,7 +2877,7 @@ local function DebugDumpBoats()
 end
 local function BuyOwnBoat(Message)
     if NavigationOwner then
-        SetStatus("Navigation reserved: waiting before buying a boat")
+        SetStatus("Navegación ocupada: espero antes de comprar barco")
         return false
     end
     if _G.RJR_Resetting then
@@ -2804,20 +2985,22 @@ local CruiseCheckAt = 0
 local CruiseStalls = 0
 local CruiseToB = true
 local function SailBoatStream(seat, speed)
-    speed = speed or _G.BoatSpeed or 150
+    speed = speed or _G.BoatSpeed or 180
     if not seat or not seat.Parent then
+        task.wait()
         return false
     end
     if NavigationOwner then
         pcall(function() seat.Throttle, seat.ThrottleFloat = 0, 0 end)
+        task.wait(0.1)
         return true
     end
     LastSailAt = os.clock()
+    local dt = RunService.Heartbeat:Wait() or (1 / 60)
     local _, hrp = GetCharacterParts()
-    if not hrp then
+    if not hrp or not seat.Parent then
         return false
     end
-    local dt = RunService.Heartbeat:Wait() or (1 / 60)
     if (seat.Position or hrp.Position).Y < 0 then
         SetStatus("Barco hundido (Y<0): lo abandono y compro otro")
         pcall(function()
@@ -2874,7 +3057,7 @@ local function SailBoatStream(seat, speed)
     local dir = flat.Unit
     local step = math.min(dist, speed * dt)
     local np = pos + dir * step
-    local lockY = _G.BoatHeight or 150
+    local lockY = _G.BoatHeight or 100
     pcall(function()
         hrp.CFrame = CFrame.lookAt(Vector3.new(np.X, lockY, np.Z),
             Vector3.new(np.X, lockY, np.Z - 1), Vector3.new(0, 1, 0))
@@ -2883,14 +3066,20 @@ local function SailBoatStream(seat, speed)
     return true
 end
 function SailBoatTurn(seat, targetPos, speed, FixedY)
-    if NavigationOwner then
-        pcall(function() seat.Throttle, seat.ThrottleFloat = 0, 0 end)
+    if not seat or not seat.Parent then
+        task.wait()
         return
     end
-    speed = speed or _G.BoatSpeed or 250
+    if NavigationOwner then
+        pcall(function() seat.Throttle, seat.ThrottleFloat = 0, 0 end)
+        task.wait(0.1)
+        return
+    end
+    speed = speed or _G.BoatSpeed or 180
     local pos = seat.Position
     local flat = Vector3.new(targetPos.X - pos.X, 0, targetPos.Z - pos.Z)
     if flat.Magnitude < 0.5 then
+        task.wait()
         return
     end
     LastSailAt = os.clock()
@@ -3210,12 +3399,6 @@ local function fireShot(pos, hit)
     if not shootFunc or not Validator2 or not ShootGunEvent then
         return
     end
-    if not pos or not hit or not hit.Parent then
-        return
-    end
-    if typeof(pos) ~= "Vector3" then
-        if hit and hit:IsA("BasePart") then pos = hit.Position else return end
-    end
     local u20 = debug.getupvalue(shootFunc, idx.u20)
     local u21 = debug.getupvalue(shootFunc, idx.u21)
     local u22 = debug.getupvalue(shootFunc, idx.u22)
@@ -3260,7 +3443,7 @@ local function getAllPlayerBoatModels()
     SeaBoatModelsCache, SeaBoatModelsAt = models, now
     return models
 end
-local AttackRange = 1000
+local AttackRange = 450
 local SeaTargetCache, SeaTargetAt
 local function getClosestSeaTarget()
     local now = os.clock()
@@ -3282,23 +3465,11 @@ local function getClosestSeaTarget()
         for _, e in ipairs(seaBeasts:GetChildren()) do
             local hrp = e:FindFirstChild("HumanoidRootPart")
             local hp = e:FindFirstChild("Health")
-            local hum = e:FindFirstChildOfClass("Humanoid")
-            local alive = false
-            if hp and hp:IsA("ValueBase") and hp.Value > 0 then alive = true end
-            if hum and typeof(hum.Health) == "number" and hum.Health > 0 then alive = true end
-            if hrp and alive then
-                local segment = e:FindFirstChild("Leviathan Segment")
-                if segment and segment:IsA("BasePart") then
-                    local dist = (segment.Position - myHRP.Position).Magnitude
-                    if dist < bestDist then
-                        bestDist = dist
-                        best = segment
-                    end
-                end
+            if hrp and hp and hp:IsA("ValueBase") and hp.Value > 0 and hrp.Position.Y > -500 then
                 local dist = (hrp.Position - myHRP.Position).Magnitude
                 if dist < bestDist then
                     bestDist = dist
-                    best = getRandomLimb(e) or hrp
+                    best = hrp
                 end
             end
         end
@@ -3333,44 +3504,6 @@ local function getClosestSeaTarget()
             end
         end
     end
-    -- Universal fallback: ships/sea-event models in Boats folder and direct workspace children
-    local boatsFolder = workspace:FindFirstChild("Boats")
-    if boatsFolder then
-        for _, e in ipairs(boatsFolder:GetChildren()) do
-            if e ~= char and e.Parent and not playerBoats[e.Name] then
-                local hp = e:FindFirstChild("Health")
-                local root = e:FindFirstChild("Engine") or e:FindFirstChild("VehicleSeat")
-                    or e:FindFirstChild("HumanoidRootPart") or e.PrimaryPart
-                    or e:FindFirstChildWhichIsA("BasePart")
-                if root and root:IsA("BasePart") and hp and hp:IsA("ValueBase") and hp.Value > 0 then
-                    local dist = (root.Position - myHRP.Position).Magnitude
-                    if dist < bestDist then
-                        bestDist = dist
-                        best = root
-                    end
-                end
-            end
-        end
-    end
-    for _, e in ipairs(workspace:GetChildren()) do
-        if e:IsA("Model") and e ~= char and e.Parent and not playerBoats[e.Name] then
-            local hp = e:FindFirstChild("Health")
-            local hum = e:FindFirstChildOfClass("Humanoid")
-            local root = e:FindFirstChild("HumanoidRootPart") or e:FindFirstChild("RootPart")
-                or e:FindFirstChild("Engine") or e:FindFirstChild("VehicleSeat")
-                or e.PrimaryPart or e:FindFirstChildWhichIsA("BasePart")
-            local alive = false
-            if hp and hp:IsA("ValueBase") and hp.Value > 0 then alive = true end
-            if hum and typeof(hum.Health) == "number" and hum.Health > 0 then alive = true end
-            if alive and root and root:IsA("BasePart") then
-                local dist = (root.Position - myHRP.Position).Magnitude
-                if dist < bestDist then
-                    bestDist = dist
-                    best = root
-                end
-            end
-        end
-    end
     SeaTargetCache, SeaTargetAt = best, now
     return best
 end
@@ -3395,9 +3528,26 @@ local function StartDragonAttack()
                 if not ShootGunEvent or not Validator2 then
                     return
                 end
+                if not _G.AutoLeviathanFull then
+                    return
+                end
+                if not _G.DragonGunLeviathan and AttackModel and AttackModel.Parent
+                    and (AttackModel.Name == "Leviathan Segment" or AttackModel.Name == "Leviathan") then
+                    return
+                end
                 local target = getClosestSeaTarget()
                 if not target then
                     return
+                end
+                local owner = target:FindFirstAncestorWhichIsA("Model")
+                if owner and (owner.Name == "Leviathan Segment" or owner.Name == "Leviathan") then
+                    if not _G.DragonGunLeviathan then
+                        return
+                    end
+                    local seen = _G.RJR_LevSeenAt
+                    if not seen or os.clock() - seen < 10 then
+                        return
+                    end
                 end
                 local char = LocalPlayer.Character
                 if not char then
@@ -3419,6 +3569,9 @@ end
 local function FightSeaEvent(Mob, Root, Skill, ShouldBreak)
     local start = os.clock()
     local function CurrentStand()
+        if not Sea_MobStillAlive(Mob) then
+            return nil
+        end
         local r = Sea_EventRoot(Mob)
         if not r then
             return nil
@@ -3447,7 +3600,7 @@ local function FightSeaEvent(Mob, Root, Skill, ShouldBreak)
         AttackModel = Mob
         AttackStandFn = CurrentStand
         local _, _, humSE = GetCharacterParts()
-        if humSE and (humSE.Sit or humSE.SeatPart ~= nil) then
+        if humSE and SeatAttached(humSE) then
             SetStatus("Farmeo marino: comprobando salir del asiento")
             ForceUnseat(5)
         end
@@ -3483,6 +3636,7 @@ local function FightSeaEvent(Mob, Root, Skill, ShouldBreak)
         Haki_Auto()
         task.wait(0.05)
     end
+    ReleaseFightHold(CurrentStand)
     AttackModel = nil
     AttackStandFn = nil
     FightTarget = nil
@@ -3582,9 +3736,11 @@ task.spawn(function()
             if not LeviathanPartsAt then
                 LeviathanPartsAt = LastSeenAt
             end
+            _G.RJR_LevSeenAt = LeviathanPartsAt
         elseif os.clock() - LastSeenAt > 15 then
             LeviathanWaitDone = false
             LeviathanPartsAt = nil
+            _G.RJR_LevSeenAt = nil
         end
     end
 end)
@@ -3626,7 +3782,7 @@ local function FightLeviathan(ShouldBreak, WaitSec)
             break
         end
         local _, _, humNow = GetCharacterParts()
-        if humNow and (humNow.Sit or humNow.SeatPart ~= nil) then
+        if humNow and SeatAttached(humNow) then
             SetStatus("Pelea a pie: comprobando salir del asiento")
             if not ForceUnseat(20) then
                 SetStatus("No consigo bajarme: salgo de este combate")
@@ -3658,10 +3814,18 @@ local function FightLeviathan(ShouldBreak, WaitSec)
             task.wait(0.2)
         else
             local MyHP = HD and HD.Health
-            if MyHP and MyHP < 3000 then
+            local MaxHP = (HD and HD.MaxHealth) or 0
+            local LowHP = math.min(3000, MaxHP * 0.3)
+            local SafeHP = math.min(5000, MaxHP * 0.7)
+            if MyHP and MyHP < LowHP then
                 SetStatus("Vida baja: subo a evadir (" .. string.format("%.0f", MyHP) .. ")")
                 local _, hrp = GetCharacterParts()
-                local FleeY = hrp and (hrp.Position.Y + 1050) or nil
+                local FleeY = hrp and (math.max(hrp.Position.Y, WATER_HOLD_Y) + 1050) or nil
+                AttackModel, AttackStandFn, FightTarget = nil, nil, nil
+                ClearHover()
+                if hrp and FleeY then
+                    HoldCFrame = CFrame.new(hrp.Position.X, FleeY, hrp.Position.Z)
+                end
                 local EscStart = os.clock()
                 while _G.AutoLeviathanFull and NavigationOwner ~= "set-spawn" and os.clock() - EscStart < 600 do
                     if ShouldBreak and ShouldBreak() then
@@ -3675,17 +3839,19 @@ local function FightLeviathan(ShouldBreak, WaitSec)
                         break
                     end
                     local H = HD and HD.Health
-                    if H and H >= 5000 then
+                    if H and H >= SafeHP then
                         SetStatus("Vida recuperada: sigo atacando")
                         break
                     end
                     local _, hrp2 = GetCharacterParts()
                     local _, _, hum2 = GetCharacterParts()
-                    if hum2 and (hum2.Sit or hum2.SeatPart ~= nil) then
+                    if hum2 and SeatAttached(hum2, hrp2) then
                         StandUpFromSeat(hum2.SeatPart, hum2, hrp2)
                     end
                     if hrp2 and FleeY then
-                        hrp2.CFrame = CFrame.new(hrp2.Position.X, FleeY, hrp2.Position.Z)
+                        AttackModel, AttackStandFn = nil, nil
+                        LiveHoldFn = nil
+                        HoldCFrame = CFrame.new(hrp2.Position.X, FleeY, hrp2.Position.Z)
                     end
                     task.wait(0.2)
                 end
@@ -3693,7 +3859,7 @@ local function FightLeviathan(ShouldBreak, WaitSec)
             end
             if model then
                 local _, _, humPre = GetCharacterParts()
-                if humPre and (humPre.Sit or humPre.SeatPart ~= nil) then
+                if humPre and SeatAttached(humPre) then
                     SetStatus("Sigo sentado antes de atacar: me bajo a la fuerza")
                     ForceUnseat(5)
                 end
@@ -3741,9 +3907,7 @@ local function FightLeviathan(ShouldBreak, WaitSec)
         end
         task.wait(0.05)
     end
-    AttackModel = nil
-    AttackStandFn = nil
-    FightTarget = nil
+    ReleaseFightHold()
     return Killed
 end
 SeaAPI.Sea_Mob = Sea_Mob
@@ -4100,7 +4264,9 @@ local function RecoverPositionLock(reason)
                     hrpF.Anchored = false
                     hrpF.AssemblyLinearVelocity = Vector3.zero
                     hrpF.AssemblyAngularVelocity = Vector3.zero
-                    hrpF.CFrame = CFrame.new(hrpF.Position.X, math.max(hrpF.Position.Y, 60) + 80, hrpF.Position.Z)
+                    local forced = CFrame.new(hrpF.Position.X, math.max(hrpF.Position.Y, 60) + 80, hrpF.Position.Z)
+                    hrpF.CFrame = forced
+                    HoldCFrame = forced
                 end
             end)
             local ForceAt = os.clock() + 2
@@ -4147,7 +4313,7 @@ task.spawn(function()
             local Distance = nil
             if seat and seat.Parent then
                 Distance = (hrp.Position - seat.Position).Magnitude
-                Suspicious = not _G.RJR_SeatConfirmed(seat)
+                Suspicious = not _G.RJR_SeatConfirmed(seat) or hrp.Position.Y < -2
             elseif hum.Sit then
                 Suspicious = true
             end
@@ -4598,35 +4764,55 @@ function TurnBoatPrimTowards(prim, targetPos)
     prim.CFrame = CFrame.lookAt(pos, Vector3.new(targetPos.X, pos.Y, targetPos.Z))
 end
 local function SailToCF(seat, TargetCF, Speed, HeartCheck)
-    Speed = Speed or _G.BoatSpeed or 250
+    Speed = Speed or _G.BoatSpeed or 180
     local TargetPos = TargetCF.Position
     local boat = (seat and seat.Parent and seat.Parent:IsA("Model")) and seat.Parent or nil
     local prim = boat and boat.PrimaryPart or nil
+    if prim == seat then
+        prim = nil
+    end
+    local Gyro = seat:FindFirstChildOfClass("BodyGyro")
+    local OrigGyroTorque = Gyro and Gyro.MaxTorque
     local OrigMaxSpeed = seat.MaxSpeed
-    local OrigTurnSpeed = seat.TurnSpeed
-    local OrigTorque = seat.Torque
+    local function SetThrottle(value)
+        pcall(function()
+            seat.Throttle = value
+            seat.ThrottleFloat = value
+        end)
+        if prim then
+            pcall(function()
+                prim.ThrottleFloat = value
+                prim.Throttle = value
+            end)
+        end
+    end
     local start = os.clock()
     local LastCheckPos = seat.Position
     local LastCheckAt = os.clock()
     local LastHeartCheckAt = 0
     local Arrived = false
     local SailStalls = 0
+    local NearStillSince = nil
+    local LastFrame = os.clock()
     while _G.AutoLeviathanFull and os.clock() - start < 900 do
+        local now = os.clock()
+        local dt = math.clamp(now - LastFrame, 0, 0.1)
+        LastFrame = now
         if NavigationOwner then
-            pcall(function() seat.Throttle, seat.ThrottleFloat = 0, 0 end)
-            return false
+            SetThrottle(0)
+            break
         end
-        LastSailAt = os.clock()
+        LastSailAt = now
         if not seat or not seat.Parent or not IsSittingOn(seat) then
             break
         end
-        if HeartCheck and os.clock() - LastHeartCheckAt >= 1 then
-            LastHeartCheckAt = os.clock()
+        if HeartCheck and now - LastHeartCheckAt >= 1 then
+            LastHeartCheckAt = now
             if not HeartCheck(seat) then
                 break
             end
         end
-        if os.clock() - LastCheckAt >= 30 then
+        if now - LastCheckAt >= 30 then
             local Moved = (seat.Position - LastCheckPos).Magnitude
             if Moved < 200 then
                 SailStalls = SailStalls + 1
@@ -4661,74 +4847,54 @@ local function SailToCF(seat, TargetCF, Speed, HeartCheck)
         local pos = seat.Position
         local flat = Vector3.new(TargetPos.X - pos.X, 0, TargetPos.Z - pos.Z)
         local distance = flat.Magnitude
-        SetStatus("Volviendo a Tiki (dist " .. math.floor(distance) .. ", navegando " .. math.floor(os.clock() - start) .. " s)")
+        SetStatus("Volviendo a Tiki (dist " .. math.floor(distance) .. ", navegando " .. math.floor(now - start) .. " s)")
         if distance <= 40 then
             Arrived = true
-            pcall(function()
-                seat.Throttle = 0
-                seat.ThrottleFloat = 0
-            end)
-            if prim then
-                pcall(function()
-                    prim.ThrottleFloat = 0
-                    prim.Throttle = 0
-                end)
-            end
             break
         end
-        pcall(function()
-            seat.MaxSpeed = Speed
-            seat.TurnSpeed = Speed
-        end)
-        local steerAngle = ComputeSteerAngle(seat, TargetPos)
-        if math.abs(steerAngle) <= 5 then
-            pcall(function()
-                seat.Throttle = 1
-                seat.ThrottleFloat = 1
-            end)
-            if prim then
-                pcall(function()
-                    prim.ThrottleFloat = 1
-                    prim.Throttle = 1
-                end)
+        if distance <= 150 then
+            local horiz = (seat.AssemblyLinearVelocity * Vector3.new(1, 0, 1)).Magnitude
+            if horiz < 5 then
+                NearStillSince = NearStillSince or now
+                if now - NearStillSince >= 1.5 then
+                    Arrived = true
+                    break
+                end
+            else
+                NearStillSince = nil
             end
         else
-            pcall(function() TurnBoatTowards(seat, TargetPos) end)
-            if prim then
-                pcall(function()
-                    TurnBoatPrimTowards(prim, TargetPos)
-                end)
-            end
-            pcall(function()
-                seat.Throttle = 0
-                seat.ThrottleFloat = 0
-            end)
-            if prim then
-                pcall(function()
-                    prim.ThrottleFloat = 0
-                    prim.Throttle = 0
-                end)
-            end
+            NearStillSince = nil
         end
-        task.wait()
-    end
-    pcall(function()
-        seat.Throttle = 0
-        seat.ThrottleFloat = 0
-        seat.MaxSpeed = OrigMaxSpeed
-        seat.TurnSpeed = OrigTurnSpeed
-        seat.Torque = OrigTorque
-    end)
-    if prim then
+        if Gyro and Gyro.Parent and Gyro.MaxTorque.Magnitude > 0 then
+            pcall(function()
+                Gyro.MaxTorque = Vector3.zero
+            end)
+        end
+        local steerAngle = ComputeSteerAngle(seat, TargetPos)
+        local stepDeg = math.clamp(steerAngle, -120 * dt, 120 * dt)
         pcall(function()
-            prim.ThrottleFloat = 0
-            prim.Throttle = 0
+            seat.MaxSpeed = Speed
+            local look = seat.CFrame.LookVector * Vector3.new(1, 0, 1)
+            local cur = math.atan2(-look.X, -look.Z)
+            seat.CFrame = CFrame.new(seat.Position) * CFrame.Angles(0, cur + math.rad(stepDeg), 0)
+        end)
+        SetThrottle(1)
+        RunService.Heartbeat:Wait()
+    end
+    SetThrottle(0)
+    pcall(function()
+        seat.MaxSpeed = OrigMaxSpeed
+    end)
+    if Gyro and Gyro.Parent and OrigGyroTorque then
+        pcall(function()
+            Gyro.MaxTorque = OrigGyroTorque
         end)
     end
     return Arrived
 end
 function ReturnTiki(Speed)
-    Speed = Speed or 200
+    Speed = Speed or _G.BoatSpeed or 180
     local boat = GetOwnBoat()
     if not boat then
         print("[ReturnTiki] sin barco")
@@ -4744,13 +4910,13 @@ function ReturnTiki(Speed)
         return false
     end
     if _G.LeviathanDestination == "Hydra" then
-        SetStatus("Sailing the fixed Hydra route")
+        SetStatus("Navegando la ruta fija a Hydra")
         for _, point in ipairs(HydraReturnRoute) do
-            if not SailToCF(DriverSeat, CFrame.new(point), Speed or 300) then
+            if not SailToCF(DriverSeat, CFrame.new(point), Speed) then
                 return false
             end
         end
-        SetStatus("Reached Hydra destination")
+        SetStatus("Llegué al destino Hydra")
         return true
     end
     print("[ReturnTiki] ya estoy en el timón")
@@ -4829,6 +4995,7 @@ function ReturnTiki(Speed)
                 end
             end
         end
+        task.wait(0.2)
     end
     if Returned and _G.LeviathanDestination == "Tiki" and _G.ReturnMode ~= "Home" then
         SetStatus("De vuelta en Tiki: espero a que el corazón desaparezca")
@@ -4843,7 +5010,7 @@ local function WaitForTeammates(boat, DriverSeat, ShouldStop, FightEvents, NoReb
     local WaitStart = os.clock()
     local LastHopOffAt = os.clock()
     local LastCrewCount = -1
-    while _G.AutoLeviathanFull do
+    while _G.AutoLeviathanFull and _G.Mode == "Capitán" do
         if EnchantHandoff.Park("captain") then continue end
         if _G.SoloSeaFarm then return boat, DriverSeat, false end
         if MaxWait and os.clock() - WaitStart >= MaxWait then
@@ -5017,7 +5184,7 @@ local function CaptainFarmPhase()
     local LastSlowCheck = 0
     local Fought = {}
     local Mob, Root, Skill = nil, nil, false
-    while _G.AutoLeviathanFull and not FarmDone do
+    while _G.AutoLeviathanFull and _G.Mode == "Capitán" and not FarmDone do
         if EnchantHandoff.Park("captain") then continue end
         if os.clock() - LastSlowCheck >= 0.4 then
             LastSlowCheck = os.clock()
@@ -5090,6 +5257,7 @@ local function CaptainFarmPhase()
                 task.wait(0.2)
             elseif not IsSittingOn(DriverSeat) then
                 BoardSeat(DriverSeat, 3)
+                task.wait()
             else
                 SetStatus("Farmeo marino: patrullando (llevo " .. math.floor(os.clock() - FarmStart) .. " s)")
                 local staying = SailBoatStream(DriverSeat, _G.BoatSpeed)
@@ -5118,7 +5286,7 @@ local function PressHomeButton()
     local remotes = RS:FindFirstChild("Remotes")
     local commF = remotes and remotes:FindFirstChild("CommF_")
     if not remote or not commF then
-        SetStatus("Home Button remotes unavailable; keeping navigation stopped")
+        SetStatus("Remotes del botón Home no disponibles: la navegación sigue detenida")
         NavigationOwner = "home-return"
         return false
     end
@@ -5134,24 +5302,24 @@ local function PressHomeButton()
     end
     local homeOk = pcall(function() remote:FireServer("HUD/Button/Home") end)
     if not homeOk then
-        SetStatus("Home Button event failed; keeping navigation stopped")
+        SetStatus("Falló el evento del botón Home: la navegación sigue detenida")
         return false
     end
     local teleportOk = pcall(function() commF:InvokeServer("TeleportToSpawn") end)
     if not teleportOk then
-        SetStatus("TeleportToSpawn request failed; keeping navigation stopped")
+        SetStatus("Falló TeleportToSpawn: la navegación sigue detenida")
         return false
     end
-    SetStatus("Home Button and TeleportToSpawn sent: confirming Tiki spawn")
+    SetStatus("Botón Home y TeleportToSpawn enviados: confirmando llegada a Tiki")
     local started = os.clock()
     while _G.AutoLeviathanFull and os.clock() - started < 20 do
         if IsAtTikiSpawn() then
-            SetStatus("Returned to Tiki; navigation locked")
+            SetStatus("De vuelta en Tiki: navegación bloqueada")
             return true
         end
         task.wait(0.25)
     end
-    SetStatus("TeleportToSpawn sent, but Tiki arrival was not confirmed; navigation remains locked")
+    SetStatus("TeleportToSpawn enviado, pero no se confirmó la llegada a Tiki: navegación bloqueada")
     return false
 end
 local function HeartFinishPhase()
@@ -5176,7 +5344,7 @@ local function HeartFinishPhase()
     end
     local Returned = false
     if _G.ReturnMode == "Home" then
-        SetStatus("Heart secured: stopping movement and returning to Tiki with Home Button")
+        SetStatus("Corazón enganchado: me detengo y vuelvo a Tiki con el botón Home")
         PressHomeButton()
     else
         local boat = GetOwnBoat()
@@ -5190,7 +5358,7 @@ local function HeartFinishPhase()
         while _G.AutoLeviathanFull and os.clock() - PostBoardStart < 2 do
             task.wait(0.25)
         end
-        Returned = ReturnTiki(300)
+        Returned = ReturnTiki()
     end
     local HeartLockDone = false
     if Returned then
@@ -5247,8 +5415,8 @@ local function HeartFinishPhase()
         end
         if _G.ReturnMode == "Home" and NavigationOwner == "home-return" then
             SetStatus(IsAtTikiSpawn()
-                and "At Tiki: waiting for the heart and boat return"
-                or "Waiting for Home Button return to Tiki")
+                and "En Tiki: espero al corazón y a que vuelva el barco"
+                or "Esperando volver a Tiki con el botón Home")
         else
             SetStatus("Esperando a que el corazón desaparezca (llevo " .. math.floor(os.clock() - WaitStart) .. " s)")
         end
@@ -5260,7 +5428,7 @@ local function HeartFinishPhase()
         return
     end
     if _G.ReturnMode == "Home" then
-        SetStatus("Heart phase ended: waiting at Tiki for the boat")
+        SetStatus("Fase del corazón terminada: espero el barco en Tiki")
         local BoatBack = false
         local BoatWaitStart = os.clock()
         while _G.AutoLeviathanFull and os.clock() - BoatWaitStart < 180 do
@@ -5272,7 +5440,7 @@ local function HeartFinishPhase()
                 sWait.Position.Z - TikiReturnCF.Position.Z
             ).Magnitude <= 2500 then
                 BoatBack = true
-                SetStatus("Boat returned to Tiki; resuming the main flow")
+                SetStatus("El barco volvió a Tiki: sigo con el flujo principal")
                 break
             end
             task.wait(2)
@@ -5280,7 +5448,7 @@ local function HeartFinishPhase()
         if NavigationOwner == "home-return" then NavigationOwner = nil end
         if not _G.AutoLeviathanFull then return end
         if BoatBack then return end
-        SetStatus("Boat did not return to Tiki in time: rebuying to resume the main flow")
+        SetStatus("El barco no volvió a Tiki a tiempo: compro otro y sigo")
     elseif not Unseat() then
         SetStatus("El corazón desapareció y no pude bajarme: voy igual a comprar")
     end
@@ -5337,7 +5505,7 @@ local function CaptainHuntPhase()
     local LastHuntCheck = 0
     local LastTeamCheck2 = 0
     local LastMobCheck = 0
-    while _G.AutoLeviathanFull and not _G.SoloSeaFarm and not HuntSuccess do
+    while _G.AutoLeviathanFull and _G.Mode == "Capitán" and not _G.SoloSeaFarm and not HuntSuccess do
         if EnchantHandoff.Park("captain") then continue end
         if not boat or not boat.Parent or _G.RJR_AbandonedBoats[boat] then
             SetStatus("El barco desapareció durante la caza: vuelvo al bucle principal")
@@ -5517,7 +5685,7 @@ local LastLeviathanSeen = 0
 local FollowSeatsFull = false
 local function IsOnCaptainBoat(boat)
     local _, _, hum = GetCharacterParts()
-    if not hum or not hum.SeatPart then
+    if not hum or not hum.SeatPart or not SeatAttached(hum) then
         return false
     end
     return hum.SeatPart:IsDescendantOf(boat)
@@ -5600,7 +5768,7 @@ local function FollowerBoardSeat(boat)
             end
             tried[seat] = true
             local _, _, humTried = GetCharacterParts()
-            if humTried and (humTried.Sit or humTried.SeatPart ~= nil) then
+            if humTried and SeatAttached(humTried) then
                 Unseat()
             end
         end
@@ -5629,10 +5797,10 @@ function FollowerHeartWait()
         end
         if IsFrozenHeartHarpooned() then
             if _G.ReturnMode == "Home" then
-                SetStatus("Heart secured: stopping movement and returning to Tiki with Home Button")
+                SetStatus("Corazón enganchado: me detengo y vuelvo a Tiki con el botón Home")
                 PressHomeButton()
             else
-                SetStatus("Heart secured: staying aboard for the boat return")
+                SetStatus("Corazón enganchado: me quedo a bordo para volver en barco")
                 local boat = GetCaptainBoat()
                 if boat then pcall(FollowerBoardSeat, boat) end
             end
@@ -5912,186 +6080,461 @@ function GetTargetStatus()
     end
     return table.concat(lines, "\n")
 end
-local InfoUIFrame = nil
-local InfoUIText = nil
-local function BuildInfoUIContent()
-    if not _G.ShowInfoUI then
-        return ""
+local InfoUI = {
+    Gui = nil,
+    Rows = {},
+    Conns = {},
+    Cache = {},
+    LvMax = {},
+    C = {
+        bg = Color3.fromRGB(14, 13, 22),
+        card = Color3.fromRGB(30, 27, 44),
+        accent = Color3.fromRGB(155, 95, 255),
+        accent2 = Color3.fromRGB(70, 200, 255),
+        text = Color3.fromRGB(238, 238, 246),
+        muted = Color3.fromRGB(150, 146, 172),
+        good = Color3.fromRGB(88, 222, 140),
+        warn = Color3.fromRGB(255, 196, 82),
+        bad = Color3.fromRGB(255, 96, 112),
+        info = Color3.fromRGB(96, 190, 255),
+        idle = Color3.fromRGB(118, 114, 138),
+    },
+}
+function InfoUI.New(class, props, parent)
+    local inst = Instance.new(class)
+    for k, v in pairs(props) do
+        inst[k] = v
     end
-    local lines = {}
-    lines[#lines + 1] = "Auto Leviathan"
-    lines[#lines + 1] = "━━━━━━━━━━━━━━━━"
+    if parent then
+        inst.Parent = parent
+    end
+    return inst
+end
+function InfoUI.Round(inst, radius)
+    return InfoUI.New("UICorner", { CornerRadius = UDim.new(0, radius) }, inst)
+end
+function InfoUI.Tween(inst, props, time)
+    pcall(function()
+        TweenService:Create(inst, TweenInfo.new(time or 0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), props):Play()
+    end)
+end
+function InfoUI.Collect()
+    local d = {}
     local S = GetBribeStatus()
-    if S ~= nil then
-        if S == -1 then
-            lines[#lines + 1] = T("ui.bribe") .. ": " .. T("bribe.cd")
-        elseif S == 5 then
-            lines[#lines + 1] = T("ui.bribe") .. ": " .. T("bribe.done")
-        else
-            lines[#lines + 1] = T("ui.bribe") .. ": " .. tostring(S) .. "/5"
-        end
+    if S == nil then
+        d.bribe = { T("bribe.unknown"), "idle" }
+    elseif S == -1 then
+        d.bribe = { T("bribe.cd"), "warn" }
+    elseif S == 5 then
+        d.bribe = { T("bribe.done"), "good" }
     else
-        lines[#lines + 1] = T("ui.bribe") .. ": " .. T("bribe.unknown")
+        d.bribe = { tostring(S) .. " / 5", "info" }
     end
-    local boat = nil
-    if _G.Mode == "Capitán" then
-        boat = GetOwnBoat()
-    else
-        boat = GetCaptainBoat()
-    end
+    local boat = (_G.Mode == "Capitán") and GetOwnBoat() or GetCaptainBoat()
     if boat then
-        lines[#lines + 1] = T("ui.teammates") .. ": " .. CountTeammatesOnBoat(boat) .. "/4"
+        local n = CountTeammatesOnBoat(boat)
+        d.crew = { tostring(n) .. " / 4", n >= 4 and "good" or "warn" }
     else
-        lines[#lines + 1] = T("ui.teammates") .. ": " .. T("detail.no.boat")
+        d.crew = { T("detail.no.boat"), "bad" }
     end
-    lines[#lines + 1] = T("ui.details") .. ": " .. (StatusText ~= "" and StatusText or "-")
     local LV = SeaAPI.Leviathan_Find()
+    local Map = workspace:FindFirstChild("Map")
     if LV then
         local HP = SeaAPI.Leviathan_GetHP(LV)
-        lines[#lines + 1] = T("tab.main") .. ": " .. LV.Name .. (HP and (" " .. T("target.hp") .. " " .. string.format("%.0f", HP)) or "")
+        local Max = LV:GetAttribute("MaxHealth")
+        local Hum = LV:FindFirstChildOfClass("Humanoid")
+        if Hum and Hum.MaxHealth > 0 then
+            Max = Hum.MaxHealth
+        end
+        InfoUI.LvMax[LV] = math.max(InfoUI.LvMax[LV] or 0, tonumber(Max) or 0, HP or 0)
+        local Frac = (HP and InfoUI.LvMax[LV] > 0) and math.clamp(HP / InfoUI.LvMax[LV], 0, 1) or nil
+        d.lv = { HP and (T("target.hp") .. " " .. string.format("%.0f", HP)) or T("target.spawned"), "bad", Frac }
+    elseif Map and Map:FindFirstChild("LeviathanGate") then
+        d.lv = { T("target.gate"), "warn" }
+    else
+        d.lv = { T("target.not.spawned"), "idle" }
     end
-    local Map = workspace:FindFirstChild("Map")
     local Heart = Map and Map:FindFirstChild("FrozenHeart")
     if Heart then
-        local P = GetHeartPos(Heart)
-        if P and IsFrozenHeartHarpooned() then
-            lines[#lines + 1] = T("target.heart") .. ": " .. T("target.hooked")
+        if GetHeartPos(Heart) and IsFrozenHeartHarpooned() then
+            d.heart = { T("target.hooked"), "good" }
         else
-            lines[#lines + 1] = T("target.heart") .. ": " .. T("target.spawned")
+            d.heart = { T("target.spawned"), "warn" }
         end
     else
-        lines[#lines + 1] = T("target.heart") .. ": " .. T("target.not.spawned")
+        d.heart = { T("target.not.spawned"), "idle" }
     end
-    return table.concat(lines, "\n")
+    d.status = (StatusText ~= "" and StatusText) or "-"
+    d.running = _G.AutoLeviathanFull and true or false
+    d.mode = ModeDisplay()
+    return d
 end
-local function CreateInfoUI()
-    if InfoUIFrame then
+function InfoUI.MakeRow(order, key)
+    local C = InfoUI.C
+    local Row = InfoUI.New("Frame", {
+        Name = key,
+        BackgroundTransparency = 1,
+        Size = UDim2.new(1, 0, 0, 22),
+        LayoutOrder = order,
+    }, InfoUI.Gui.Body)
+    local Dot = InfoUI.New("Frame", {
+        BackgroundColor3 = C.idle,
+        BorderSizePixel = 0,
+        AnchorPoint = Vector2.new(0, 0.5),
+        Position = UDim2.new(0, 2, 0.5, 0),
+        Size = UDim2.new(0, 7, 0, 7),
+    }, Row)
+    InfoUI.Round(Dot, 4)
+    local Label = InfoUI.New("TextLabel", {
+        BackgroundTransparency = 1,
+        Position = UDim2.new(0, 16, 0, 0),
+        Size = UDim2.new(0.45, -16, 1, 0),
+        Font = Enum.Font.Gotham,
+        TextSize = 13,
+        TextColor3 = C.muted,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        TextTruncate = Enum.TextTruncate.AtEnd,
+        Text = "",
+    }, Row)
+    local Value = InfoUI.New("TextLabel", {
+        BackgroundTransparency = 1,
+        AnchorPoint = Vector2.new(1, 0),
+        Position = UDim2.new(1, 0, 0, 0),
+        Size = UDim2.new(0.55, 0, 1, 0),
+        Font = Enum.Font.GothamBold,
+        TextSize = 13,
+        TextColor3 = C.text,
+        TextXAlignment = Enum.TextXAlignment.Right,
+        TextTruncate = Enum.TextTruncate.AtEnd,
+        Text = "",
+    }, Row)
+    InfoUI.Rows[key] = { Dot = Dot, Label = Label, Value = Value }
+    return InfoUI.Rows[key]
+end
+function CreateInfoUI()
+    if InfoUI.Gui then
         return
     end
-    local ScreenGui = Instance.new("ScreenGui")
-    ScreenGui.Name = "AutoLeviathanInfo"
-    ScreenGui.ResetOnSpawn = false
-    ScreenGui.IgnoreGuiInset = true
-    ScreenGui.Parent = LocalPlayer:WaitForChild("PlayerGui")
-    InfoUIFrame = Instance.new("Frame")
-    InfoUIFrame.Name = "Main"
-    InfoUIFrame.BackgroundColor3 = Color3.fromRGB(25, 20, 35)
-    InfoUIFrame.BackgroundTransparency = 0.05
-    InfoUIFrame.BorderSizePixel = 0
-    InfoUIFrame.Position = UDim2.new(0.5, -160, 0, 12)
-    InfoUIFrame.Size = UDim2.new(0, 320, 0, 0)
-    InfoUIFrame.Parent = ScreenGui
-    local Corner = Instance.new("UICorner")
-    Corner.CornerRadius = UDim.new(0, 12)
-    Corner.Parent = InfoUIFrame
-    local Stroke = Instance.new("UIStroke")
-    Stroke.Color = Color3.fromRGB(150, 60, 255)
-    Stroke.Thickness = 2
-    Stroke.Parent = InfoUIFrame
-    local TitleBar = Instance.new("Frame")
-    TitleBar.Name = "TitleBar"
-    TitleBar.BackgroundColor3 = Color3.fromRGB(150, 60, 255)
-    TitleBar.BackgroundTransparency = 0.9
-    TitleBar.Size = UDim2.new(1, 0, 0, 8)
-    TitleBar.Parent = InfoUIFrame
-    local TitleCorner = Instance.new("UICorner")
-    TitleCorner.CornerRadius = UDim.new(0, 12)
-    TitleCorner.Parent = TitleBar
-    InfoUIText = Instance.new("TextLabel")
-    InfoUIText.BackgroundTransparency = 1
-    InfoUIText.Position = UDim2.new(0, 12, 0, 12)
-    InfoUIText.Size = UDim2.new(1, -24, 1, -18)
-    InfoUIText.Font = Enum.Font.Gotham
-    InfoUIText.TextSize = 14
-    InfoUIText.TextColor3 = Color3.fromRGB(240, 240, 245)
-    InfoUIText.TextXAlignment = Enum.TextXAlignment.Left
-    InfoUIText.TextYAlignment = Enum.TextYAlignment.Top
-    InfoUIText.TextWrapped = true
-    InfoUIText.RichText = true
-    InfoUIText.Parent = InfoUIFrame
-    local dragging = false
-    local dragOffset = Vector2.zero
+    local C = InfoUI.C
     local UIS = game:GetService("UserInputService")
-    InfoUIFrame.InputBegan:Connect(function(input)
-        if input.UserInputType == Enum.UserInputType.MouseButton1 then
-            dragging = true
-            local mp = Vector2.new(input.Position.X, input.Position.Y)
-            dragOffset = mp - InfoUIFrame.AbsolutePosition
-        end
-    end)
-    UIS.InputEnded:Connect(function(input)
-        if input.UserInputType == Enum.UserInputType.MouseButton1 then
-            dragging = false
-        end
-    end)
-    UIS.InputChanged:Connect(function(input)
-        if dragging and input.UserInputType == Enum.UserInputType.MouseMovement then
-            local mp = Vector2.new(input.Position.X, input.Position.Y)
-            local newPos = mp - dragOffset
-            InfoUIFrame.Position = UDim2.new(0, newPos.X, 0, newPos.Y)
-        end
-    end)
-    local initContent = BuildInfoUIContent()
-    if InfoUIText then
-        InfoUIText.Text = initContent
+    local G = {}
+    InfoUI.Gui = G
+    G.Screen = InfoUI.New("ScreenGui", {
+        Name = "AutoLeviathanInfo",
+        ResetOnSpawn = false,
+        IgnoreGuiInset = true,
+        DisplayOrder = 50,
+        ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
+    }, LocalPlayer:WaitForChild("PlayerGui"))
+    G.Main = InfoUI.New("Frame", {
+        Name = "Main",
+        BackgroundColor3 = C.bg,
+        BackgroundTransparency = 0.06,
+        BorderSizePixel = 0,
+        AnchorPoint = Vector2.new(0.5, 0),
+        Position = InfoUI.SavedPos or UDim2.new(0.5, 0, 0, -10),
+        Size = UDim2.new(0, 284, 0, 0),
+        AutomaticSize = Enum.AutomaticSize.Y,
+        Active = true,
+    }, G.Screen)
+    InfoUI.Round(G.Main, 12)
+    InfoUI.New("UIGradient", {
+        Rotation = 90,
+        Color = ColorSequence.new(Color3.fromRGB(255, 255, 255), Color3.fromRGB(200, 200, 215)),
+    }, G.Main)
+    local Stroke = InfoUI.New("UIStroke", {
+        Color = Color3.new(1, 1, 1),
+        Thickness = 1.5,
+        Transparency = 0.15,
+        ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+    }, G.Main)
+    G.StrokeGrad = InfoUI.New("UIGradient", {
+        Color = ColorSequence.new(C.accent, C.accent2),
+        Rotation = 0,
+    }, Stroke)
+    InfoUI.New("UIPadding", {
+        PaddingTop = UDim.new(0, 10),
+        PaddingBottom = UDim.new(0, 12),
+        PaddingLeft = UDim.new(0, 12),
+        PaddingRight = UDim.new(0, 12),
+    }, G.Main)
+    InfoUI.New("UIListLayout", {
+        SortOrder = Enum.SortOrder.LayoutOrder,
+        Padding = UDim.new(0, 6),
+    }, G.Main)
+    G.Header = InfoUI.New("Frame", {
+        Name = "Header",
+        BackgroundTransparency = 1,
+        Size = UDim2.new(1, 0, 0, 24),
+        LayoutOrder = 1,
+        Active = true,
+    }, G.Main)
+    G.RunDot = InfoUI.New("Frame", {
+        BackgroundColor3 = C.idle,
+        BorderSizePixel = 0,
+        AnchorPoint = Vector2.new(0, 0.5),
+        Position = UDim2.new(0, 1, 0.5, 0),
+        Size = UDim2.new(0, 9, 0, 9),
+    }, G.Header)
+    InfoUI.Round(G.RunDot, 5)
+    G.RunGlow = InfoUI.New("UIStroke", {
+        Color = C.idle,
+        Thickness = 3,
+        Transparency = 0.6,
+    }, G.RunDot)
+    InfoUI.New("TextLabel", {
+        BackgroundTransparency = 1,
+        Position = UDim2.new(0, 18, 0, 0),
+        Size = UDim2.new(1, -110, 1, 0),
+        Font = Enum.Font.GothamBold,
+        TextSize = 15,
+        TextColor3 = C.text,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        Text = "Auto Leviathan",
+    }, G.Header)
+    G.Badge = InfoUI.New("Frame", {
+        BackgroundColor3 = C.accent,
+        BackgroundTransparency = 0.72,
+        BorderSizePixel = 0,
+        AnchorPoint = Vector2.new(1, 0.5),
+        Position = UDim2.new(1, 0, 0.5, 0),
+        Size = UDim2.new(0, 0, 0, 20),
+        AutomaticSize = Enum.AutomaticSize.X,
+    }, G.Header)
+    InfoUI.Round(G.Badge, 10)
+    InfoUI.New("UIPadding", { PaddingLeft = UDim.new(0, 9), PaddingRight = UDim.new(0, 9) }, G.Badge)
+    G.BadgeText = InfoUI.New("TextLabel", {
+        BackgroundTransparency = 1,
+        Size = UDim2.new(0, 0, 1, 0),
+        AutomaticSize = Enum.AutomaticSize.X,
+        Font = Enum.Font.GothamBold,
+        TextSize = 12,
+        TextColor3 = Color3.fromRGB(214, 190, 255),
+        Text = "",
+    }, G.Badge)
+    local Divider = InfoUI.New("Frame", {
+        BackgroundColor3 = Color3.new(1, 1, 1),
+        BorderSizePixel = 0,
+        Size = UDim2.new(1, 0, 0, 1),
+        LayoutOrder = 2,
+    }, G.Main)
+    InfoUI.New("UIGradient", {
+        Color = ColorSequence.new(C.accent, C.accent2),
+        Transparency = NumberSequence.new({
+            NumberSequenceKeypoint.new(0, 0.1),
+            NumberSequenceKeypoint.new(1, 0.85),
+        }),
+    }, Divider)
+    G.Body = InfoUI.New("Frame", {
+        Name = "Body",
+        BackgroundTransparency = 1,
+        Size = UDim2.new(1, 0, 0, 0),
+        AutomaticSize = Enum.AutomaticSize.Y,
+        LayoutOrder = 3,
+    }, G.Main)
+    InfoUI.New("UIListLayout", {
+        SortOrder = Enum.SortOrder.LayoutOrder,
+        Padding = UDim.new(0, 2),
+    }, G.Body)
+    InfoUI.MakeRow(1, "bribe")
+    InfoUI.MakeRow(2, "crew")
+    InfoUI.MakeRow(3, "lv")
+    G.BarBack = InfoUI.New("Frame", {
+        Name = "LvBar",
+        BackgroundColor3 = C.card,
+        BorderSizePixel = 0,
+        Size = UDim2.new(1, -16, 0, 5),
+        LayoutOrder = 4,
+        Visible = false,
+    }, G.Body)
+    InfoUI.Round(G.BarBack, 3)
+    G.BarFill = InfoUI.New("Frame", {
+        BackgroundColor3 = Color3.new(1, 1, 1),
+        BorderSizePixel = 0,
+        Size = UDim2.new(1, 0, 1, 0),
+    }, G.BarBack)
+    InfoUI.Round(G.BarFill, 3)
+    InfoUI.New("UIGradient", {
+        Color = ColorSequence.new(C.bad, C.warn),
+    }, G.BarFill)
+    InfoUI.MakeRow(5, "heart")
+    G.StatusBox = InfoUI.New("Frame", {
+        Name = "Status",
+        BackgroundColor3 = C.card,
+        BackgroundTransparency = 0.15,
+        BorderSizePixel = 0,
+        Size = UDim2.new(1, 0, 0, 0),
+        AutomaticSize = Enum.AutomaticSize.Y,
+        LayoutOrder = 4,
+    }, G.Main)
+    InfoUI.Round(G.StatusBox, 8)
+    InfoUI.New("UIPadding", {
+        PaddingTop = UDim.new(0, 7),
+        PaddingBottom = UDim.new(0, 7),
+        PaddingLeft = UDim.new(0, 10),
+        PaddingRight = UDim.new(0, 10),
+    }, G.StatusBox)
+    InfoUI.New("UIListLayout", { SortOrder = Enum.SortOrder.LayoutOrder, Padding = UDim.new(0, 3) }, G.StatusBox)
+    G.StatusTitle = InfoUI.New("TextLabel", {
+        BackgroundTransparency = 1,
+        Size = UDim2.new(1, 0, 0, 14),
+        Font = Enum.Font.GothamBold,
+        TextSize = 11,
+        TextColor3 = C.accent2,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        LayoutOrder = 1,
+        Text = "",
+    }, G.StatusBox)
+    G.StatusText = InfoUI.New("TextLabel", {
+        BackgroundTransparency = 1,
+        Size = UDim2.new(1, 0, 0, 0),
+        AutomaticSize = Enum.AutomaticSize.Y,
+        Font = Enum.Font.Gotham,
+        TextSize = 12,
+        TextColor3 = Color3.fromRGB(208, 206, 222),
+        TextXAlignment = Enum.TextXAlignment.Left,
+        TextYAlignment = Enum.TextYAlignment.Top,
+        TextWrapped = true,
+        LayoutOrder = 2,
+        Text = "",
+    }, G.StatusBox)
+    local Dragging, DragStart, StartPos = false, nil, nil
+    local function IsPress(input)
+        return input.UserInputType == Enum.UserInputType.MouseButton1
+            or input.UserInputType == Enum.UserInputType.Touch
     end
-    local initLines = #initContent:split("\n")
-    InfoUIFrame:SetAttribute("LastText", initContent)
-    InfoUIFrame:SetAttribute("LastLines", initLines)
-    InfoUIFrame.Size = UDim2.new(0, 320, 0, math.max(40, initLines * 22 + 18))
+    InfoUI.Conns[#InfoUI.Conns + 1] = G.Main.InputBegan:Connect(function(input)
+        if IsPress(input) then
+            Dragging, DragStart, StartPos = true, input.Position, G.Main.Position
+        end
+    end)
+    InfoUI.Conns[#InfoUI.Conns + 1] = UIS.InputEnded:Connect(function(input)
+        if IsPress(input) and Dragging then
+            Dragging = false
+            InfoUI.SavedPos = G.Main.Position
+        end
+    end)
+    InfoUI.Conns[#InfoUI.Conns + 1] = UIS.InputChanged:Connect(function(input)
+        if Dragging and (input.UserInputType == Enum.UserInputType.MouseMovement
+            or input.UserInputType == Enum.UserInputType.Touch) then
+            local delta = input.Position - DragStart
+            G.Main.Position = UDim2.new(StartPos.X.Scale, StartPos.X.Offset + delta.X,
+                StartPos.Y.Scale, StartPos.Y.Offset + delta.Y)
+        end
+    end)
+    InfoUI.Conns[#InfoUI.Conns + 1] = RunService.RenderStepped:Connect(function()
+        local t = os.clock()
+        G.StrokeGrad.Rotation = (t * 40) % 360
+        if InfoUI.Cache.running then
+            G.RunGlow.Transparency = 0.45 + 0.4 * math.abs(math.sin(t * 2.5))
+        end
+    end)
+    InfoUI.Cache = {}
+    UpdateInfoUI()
+    if not InfoUI.SavedPos then
+        InfoUI.Tween(G.Main, { Position = UDim2.new(0.5, 0, 0, 12) }, 0.35)
+    end
 end
 function UpdateInfoUI()
-    if not InfoUIFrame then
+    local G = InfoUI.Gui
+    if not G or not G.Main.Parent then
         return
     end
-    local content = BuildInfoUIContent()
-    if content == InfoUIFrame:GetAttribute("LastText") then
+    local C = InfoUI.C
+    local ok, d = pcall(InfoUI.Collect)
+    if not ok or not d then
         return
     end
-    if InfoUIText then
-        InfoUIText.Text = content
+    local Cache = InfoUI.Cache
+    local function SetRow(key, label, entry)
+        local row = InfoUI.Rows[key]
+        if not row or not entry then
+            return
+        end
+        local text, tone = entry[1], entry[2]
+        if row.Label.Text ~= label then
+            row.Label.Text = label
+        end
+        if row.Value.Text ~= text then
+            row.Value.Text = text
+        end
+        if Cache[key] ~= tone then
+            Cache[key] = tone
+            local color = C[tone] or C.text
+            InfoUI.Tween(row.Dot, { BackgroundColor3 = color })
+            InfoUI.Tween(row.Value, { TextColor3 = (tone == "idle") and C.muted or color })
+        end
     end
-    local lines = #content:split("\n")
-    if lines ~= InfoUIFrame:GetAttribute("LastLines") then
-        InfoUIFrame.Size = UDim2.new(0, 320, 0, math.max(40, lines * 22 + 18))
-        InfoUIFrame:SetAttribute("LastLines", lines)
+    SetRow("bribe", T("ui.bribe"), d.bribe)
+    SetRow("crew", T("ui.teammates"), d.crew)
+    SetRow("lv", T("tab.main"), d.lv)
+    SetRow("heart", T("target.heart"), d.heart)
+    local frac = d.lv[3]
+    G.BarBack.Visible = frac ~= nil
+    if frac and Cache.frac ~= frac then
+        Cache.frac = frac
+        InfoUI.Tween(G.BarFill, { Size = UDim2.new(frac, 0, 1, 0) }, 0.4)
     end
-    InfoUIFrame:SetAttribute("LastText", content)
+    if Cache.running ~= d.running then
+        Cache.running = d.running
+        local color = d.running and C.good or C.idle
+        InfoUI.Tween(G.RunDot, { BackgroundColor3 = color })
+        G.RunGlow.Color = color
+        G.RunGlow.Transparency = d.running and 0.45 or 0.75
+    end
+    local badge = d.mode .. " · " .. (d.running and T("status.on") or T("status.off"))
+    if G.BadgeText.Text ~= badge then
+        G.BadgeText.Text = badge
+    end
+    local title = T("ui.details")
+    if G.StatusTitle.Text ~= title then
+        G.StatusTitle.Text = title
+    end
+    if G.StatusText.Text ~= d.status then
+        G.StatusText.Text = d.status
+    end
 end
 local function DestroyInfoUI()
-    if InfoUIFrame then
-        local parent = InfoUIFrame.Parent
-        if parent then
-            pcall(function()
-                parent:Destroy()
-            end)
-        end
-        InfoUIFrame = nil
-        InfoUIText = nil
+    for _, conn in ipairs(InfoUI.Conns) do
+        pcall(function()
+            conn:Disconnect()
+        end)
+    end
+    InfoUI.Conns = {}
+    InfoUI.Rows = {}
+    InfoUI.Cache = {}
+    local G = InfoUI.Gui
+    InfoUI.Gui = nil
+    if G and G.Screen then
+        pcall(function()
+            G.Screen:Destroy()
+        end)
     end
 end
 task.spawn(function()
     while true do
         task.wait(0.5)
         if _G.ShowInfoUI then
-            if not InfoUIFrame then
-                CreateInfoUI()
+            if not InfoUI.Gui then
+                local okCreate, errCreate = pcall(CreateInfoUI)
+                if not okCreate then
+                    print("[Leviathan] InfoUI: " .. tostring(errCreate))
+                    DestroyInfoUI()
+                end
             end
-            UpdateInfoUI()
-        else
-            if InfoUIFrame then
-                DestroyInfoUI()
-            end
+            pcall(UpdateInfoUI)
+        elseif InfoUI.Gui then
+            DestroyInfoUI()
         end
     end
 end)
 RunService.Heartbeat:Connect(function()
-    if tick() - LastAttackTime < 0.03 then
+    if tick() - LastAttackTime < 0.1 then
         return
     end
     if _G.AutoLeviathanFull and (_G.FastAttack or _G.FruitM1) then
         local _, _, hum = GetCharacterParts()
-        if hum and hum.SeatPart == nil and not hum.Sit then
+        if hum and not SeatAttached(hum) then
             if _G.FastAttack then pcall(Attack_Auto) end
             if _G.FruitM1 then pcall(CombatAPI.FruitM1) end
         end
@@ -6303,7 +6746,7 @@ local function ApplySailNoclip(on)
     if boats then
         for _, boat in ipairs(boats:GetChildren()) do
             for _, d in ipairs(boat:GetDescendants()) do
-                if d:IsA("BasePart") then
+                if d:IsA("BasePart") and d.CanCollide == on then
                     d.CanCollide = not on
                 end
             end
@@ -6314,12 +6757,14 @@ local function ApplySailNoclip(on)
         if char then
             for _, d in ipairs(char:GetDescendants()) do
                 if d:IsA("BasePart") then
-                    if on then
-                        d.CanCollide = false
-                    else
-                        d.CanCollide = d.Name == "HumanoidRootPart"
+                    local want = false
+                    if not on then
+                        want = d.Name == "HumanoidRootPart"
                             or d.Name:find("LowerTorso") ~= nil
                             or d.Name:find("UpperTorso") ~= nil
+                    end
+                    if d.CanCollide ~= want then
+                        d.CanCollide = want
                     end
                 end
             end
@@ -6343,164 +6788,84 @@ task.spawn(function()
     end
 end)
 do
-local RJR_AimPos, RJR_AimTargetPart = nil, nil
-local RJR_AimToken, RJR_AimRewrites = 0, 0
-local RJR_AimHookReady, RJR_AimHookMT, RJR_AimHookOld = false, nil, nil
-local RJR_MouseHookReady, RJR_MouseMT, RJR_MouseStore = false, nil, nil
-local RJR_MouseOldIndex, RJR_MouseOldNewIndex, RJR_MouseMod = nil, nil, nil
+local Aim = {
+    Pos = nil, Part = nil, On = false, LastAt = 0, Token = 0, Rewrites = 0,
+    HookReady = false, HookFailed = false, MT = nil, Old = nil,
+    MouseReady = false, MouseMT = nil, MouseStore = nil, MouseOldIndex = nil, MouseOldNewIndex = nil,
+}
 local function RJR_AimGate()
     return _G.AutoLeviathanFull and _G.SilentAim and not NavigationOwner
 end
-local function RJR_RootOf(model)
-    if not model then
-        return nil
+local function RJR_AimPoint()
+    local part = Aim.Part
+    if part and part.Parent then
+        return part.Position
     end
-    return model:FindFirstChild("HumanoidRootPart")
-        or model:FindFirstChild("RootPart")
-        or model.PrimaryPart
-        or model:FindFirstChild("Head")
-        or model:FindFirstChildWhichIsA("BasePart")
-end
-local function RJR_AimPoint(model, root)
-    local part = CombatAPI.TargetPart(model, root)
-    if part then return part.Position, part end
-    return nil, nil
-end
-local function RJR_AimPointFor(inst)
-    if not inst or not inst.Parent then
-        return nil, nil
-    end
-    if inst:IsA("BasePart") then
-        local model = inst:FindFirstAncestorOfClass("Model")
-        if model then
-            local pos, part = RJR_AimPoint(model, inst)
-            if pos then
-                return pos, part
-            end
-        end
-        return inst.Position, inst
-    end
-    if inst:IsA("Model") then
-        return RJR_AimPoint(inst, RJR_RootOf(inst))
-    end
-    return nil, nil
-end
-local RJR_FindAimTarget = function()
-    if AttackModel and AttackModel.Parent then
-        return RJR_AimPoint(AttackModel, RJR_RootOf(AttackModel))
-    end
-    return nil, nil
-end
-local function RJR_SetAim(target)
-    if not target then
-        return nil
-    end
-    local pos, part
-    local kind = typeof(target)
-    if kind == "Instance" then
-        pos, part = RJR_AimPointFor(target)
-    elseif kind == "Vector3" then
-        pos = target
-    elseif kind == "CFrame" then
-        pos = target.Position
-    end
-    if not pos then
-        return nil
-    end
-    RJR_AimPos = CFrame.new(pos)
-    RJR_AimTargetPart = part
-    return RJR_AimPos
-end
-RJR_AimBegin = function(target)
-    if not RJR_AimGate() then
-        return nil
-    end
-    RJR_AimToken = RJR_AimToken + 1
-    if target and RJR_SetAim(target) then
-        return RJR_AimToken
-    end
-    local pos, part = RJR_FindAimTarget()
-    if not pos then
-        RJR_AimPos = nil
-        RJR_AimTargetPart = nil
-        return nil
-    end
-    RJR_AimPos = CFrame.new(pos)
-    RJR_AimTargetPart = part
-    return RJR_AimToken
-end
-RJR_AimEndSoon = function(delay)
-    local token = RJR_AimToken
-    task.delay(delay or 0.6, function()
-        if RJR_AimToken == token then
-            RJR_AimPos = nil
-            RJR_AimTargetPart = nil
-        end
-    end)
+    return Aim.Pos and Aim.Pos.Position
 end
 local function RJR_InstallAimHook()
-    if RJR_AimHookReady then
+    if Aim.HookReady then
         return true
     end
-    if type(getrawmetatable) ~= "function" or type(newcclosure) ~= "function" then
+    if Aim.HookFailed then
         return false
     end
+    if type(getrawmetatable) ~= "function" or type(newcclosure) ~= "function" then
+        Aim.HookFailed = true
+        return false
+    end
+    local GetMethod = getnamecallmethod
+    local CheckCaller = (type(checkcaller) == "function") and checkcaller or nil
+    local TypeOf = typeof
     local ok = pcall(function()
-        local mt = getrawmetatable(game)
-        local oldNamecall = mt.__namecall
-        setreadonly(mt, false)
-        mt.__namecall = newcclosure(function(self, ...)
-            if not (RJR_AimPos and RJR_AimGate()) then
-                return oldNamecall(self, ...)
+        local MT = getrawmetatable(game)
+        local OldNameCall = MT.__namecall
+        setreadonly(MT, false)
+        MT.__namecall = newcclosure(function(self, ...)
+            if not Aim.On or not RJR_AimGate() then
+                return OldNameCall(self, ...)
             end
-            local method = getnamecallmethod()
-            if method ~= "FireServer" and method ~= "InvokeServer" then
-                return oldNamecall(self, ...)
+            local method = GetMethod()
+            if method ~= "FireServer" then
+                return OldNameCall(self, ...)
             end
-            if type(checkcaller) == "function" and checkcaller() then
-                return oldNamecall(self, ...)
+            if CheckCaller and CheckCaller() then
+                return OldNameCall(self, ...)
             end
             local nm = self.Name
-            if nm ~= "RemoteEvent" and nm ~= "RemoteFunction" and nm ~= "CommE" then
-                return oldNamecall(self, ...)
+            if nm ~= "RemoteEvent" or select("#", ...) ~= 1 then
+                return OldNameCall(self, ...)
             end
-            local n = select("#", ...)
-            if n == 0 then
-                return oldNamecall(self, ...)
+            local first = ...
+            local kind = TypeOf(first)
+            if kind ~= "Vector3" and kind ~= "CFrame" then
+                return OldNameCall(self, ...)
             end
-            local args = table.pack(...)
-            if typeof(args[1]) == "boolean" then
-                return oldNamecall(self, ...)
+            local pos = RJR_AimPoint()
+            if not pos or pos.X ~= pos.X or pos.Y < -500 then
+                return OldNameCall(self, ...)
             end
-            local pos = RJR_AimPos.Position
-            if tostring(pos.X) == "nan" then
-                return oldNamecall(self, ...)
-            end
-            local limit = math.min(8, n)
-            for i = 1, limit do
-                local v = args[i]
-                if typeof(v) == "CFrame" then
-                    args[i] = CFrame.new(v.Position, pos)
-                    RJR_AimRewrites = RJR_AimRewrites + 1
-                    return oldNamecall(self, table.unpack(args, 1, n))
-                elseif typeof(v) == "Vector3" then
-                    args[i] = pos
-                    RJR_AimRewrites = RJR_AimRewrites + 1
-                    return oldNamecall(self, table.unpack(args, 1, n))
-                end
-            end
-            return oldNamecall(self, ...)
+            local replaced = (kind == "Vector3") and pos or CFrame.new(pos)
+            Aim.Rewrites = Aim.Rewrites + 1
+            return OldNameCall(self, replaced)
         end)
-        setreadonly(mt, true)
-        RJR_AimHookMT = mt
-        RJR_AimHookOld = oldNamecall
+        setreadonly(MT, true)
+        Aim.MT = MT
+        Aim.Old = OldNameCall
     end)
-    RJR_AimHookReady = ok
-    return ok
+    if not ok then
+        Aim.HookFailed = true
+        return false
+    end
+    Aim.HookReady = true
+    return true
 end
 local function RJR_InstallMouseHook()
-    if RJR_MouseHookReady then
+    if Aim.MouseReady then
         return true
+    end
+    if Aim.HookFailed then
+        return false
     end
     local mod = RS:FindFirstChild("Mouse")
     if not mod then
@@ -6523,19 +6888,30 @@ local function RJR_InstallMouseHook()
         rawset(MouseMod, "Target", nil)
         local oldIndex = mt.__index
         local oldNewIndex = mt.__newindex
+        local oldIndexIsFn = type(oldIndex) == "function"
+        local oldIndexIsTable = type(oldIndex) == "table"
+        local oldNewIndexIsFn = type(oldNewIndex) == "function"
         mt.__index = function(self, key)
-            if RJR_AimPos and RJR_AimGate() and (key == "Hit" or key == "Target") then
-                if key == "Hit" then
-                    return RJR_AimPos
+            if key == "Hit" or key == "Target" then
+                if Aim.On and RJR_AimGate() then
+                    if key == "Hit" then
+                        local pos = RJR_AimPoint()
+                        if pos then
+                            return CFrame.new(pos)
+                        end
+                    elseif Aim.Part then
+                        return Aim.Part
+                    end
                 end
-                if RJR_AimTargetPart then
-                    return RJR_AimTargetPart
+                local real = store[key]
+                if real ~= nil then
+                    return real
                 end
             end
-            if type(oldIndex) == "function" then
+            if oldIndexIsFn then
                 return oldIndex(self, key)
             end
-            if type(oldIndex) == "table" then
+            if oldIndexIsTable then
                 return oldIndex[key]
             end
             return store[key]
@@ -6543,56 +6919,104 @@ local function RJR_InstallMouseHook()
         mt.__newindex = function(self, key, value)
             if key == "Hit" or key == "Target" then
                 store[key] = value
-            elseif type(oldNewIndex) == "function" then
+            elseif oldNewIndexIsFn then
                 oldNewIndex(self, key, value)
             else
                 rawset(self, key, value)
             end
         end
         setreadonly(mt, true)
-        RJR_MouseMT = mt
-        RJR_MouseStore = store
-        RJR_MouseOldIndex = oldIndex
-        RJR_MouseOldNewIndex = oldNewIndex
-        RJR_MouseMod = MouseMod
+        Aim.MouseMT = mt
+        Aim.MouseStore = store
+        Aim.MouseOldIndex = oldIndex
+        Aim.MouseOldNewIndex = oldNewIndex
     end)
-    RJR_MouseHookReady = ok
+    Aim.MouseReady = ok
     return ok
 end
 local function RJR_UninstallMouseHook()
-    if not RJR_MouseHookReady or not RJR_MouseMT then
+    if not Aim.MouseReady or not Aim.MouseMT then
         return
     end
     pcall(function()
-        local mt = RJR_MouseMT
+        local mt = Aim.MouseMT
         setreadonly(mt, false)
-        mt.__index = RJR_MouseOldIndex
-        mt.__newindex = RJR_MouseOldNewIndex
+        mt.__index = Aim.MouseOldIndex
+        mt.__newindex = Aim.MouseOldNewIndex
         setreadonly(mt, true)
-        if RJR_MouseMod and RJR_MouseStore then
-            rawset(RJR_MouseMod, "Hit", RJR_MouseStore.Hit)
-            rawset(RJR_MouseMod, "Target", RJR_MouseStore.Target)
+        local mod = RS:FindFirstChild("Mouse")
+        local loaded, MouseMod = pcall(require, mod)
+        if loaded and type(MouseMod) == "table" and Aim.MouseStore then
+            rawset(MouseMod, "Hit", Aim.MouseStore.Hit)
+            rawset(MouseMod, "Target", Aim.MouseStore.Target)
         end
     end)
-    RJR_MouseHookReady = false
-    RJR_MouseMT = nil
-    RJR_MouseMod = nil
+    Aim.MouseReady = false
+    Aim.MouseMT = nil
 end
 local function RJR_UninstallAimHook()
     RJR_UninstallMouseHook()
-    if not RJR_AimHookReady or not RJR_AimHookMT then
+    if not Aim.HookReady or not Aim.MT then
         return
     end
     pcall(function()
-        setreadonly(RJR_AimHookMT, false)
-        RJR_AimHookMT.__namecall = RJR_AimHookOld
-        setreadonly(RJR_AimHookMT, true)
+        setreadonly(Aim.MT, false)
+        Aim.MT.__namecall = Aim.Old
+        setreadonly(Aim.MT, true)
     end)
-    RJR_AimHookReady = false
-    RJR_AimHookMT = nil
-    RJR_AimHookOld = nil
+    Aim.HookReady = false
+    Aim.MT = nil
+    Aim.Old = nil
+end
+local function RJR_SetAim(target)
+    Aim.Pos, Aim.Part = nil, nil
+    local kind = typeof(target)
+    if kind == "Instance" then
+        if target:IsA("BasePart") then
+            Aim.Part = target
+            Aim.Pos = target.CFrame
+        elseif target:IsA("Model") then
+            local part = CombatAPI.TargetPart(target)
+            Aim.Part = part
+            Aim.Pos = part and part.CFrame or nil
+        end
+    elseif kind == "CFrame" then
+        Aim.Pos = target
+    elseif kind == "Vector3" then
+        Aim.Pos = CFrame.new(target)
+    end
+    Aim.On = Aim.Pos ~= nil and RJR_AimGate() and true or false
+    if Aim.On then
+        Aim.LastAt = os.clock()
+        if not Aim.HookReady and not Aim.HookFailed then
+            RJR_InstallAimHook()
+        end
+        if not Aim.MouseReady then
+            RJR_InstallMouseHook()
+        end
+    end
+end
+RJR_AimBegin = function(target)
+    Aim.Token = Aim.Token + 1
+    RJR_SetAim(target or AttackModel)
+    return Aim.On and Aim.Token or nil
+end
+RJR_AimEndSoon = function(delay, waitCasting)
+    local token = Aim.Token
+    task.delay(delay or 0.6, function()
+        if waitCasting then
+            local deadline = os.clock() + 6
+            while Aim.Token == token and os.clock() < deadline and CombatAPI.StillCasting() do
+                task.wait(0.05)
+            end
+        end
+        if Aim.Token == token then
+            Aim.Pos, Aim.Part, Aim.On = nil, nil, false
+        end
+    end)
 end
 _G.RJR_AimInstall = function()
+    Aim.HookFailed = false
     local eventOk = RJR_InstallAimHook()
     local mouseOk = RJR_InstallMouseHook()
     if not eventOk then
@@ -6602,14 +7026,20 @@ _G.RJR_AimInstall = function()
 end
 _G.RJR_AimUninstall = RJR_UninstallAimHook
 _G.RJR_AimStats = function()
-    print(string.format("[Aim] remotes reescritos: %d | objetivo: %s | ventana: %s",
-        RJR_AimRewrites,
-        RJR_AimTargetPart and RJR_AimTargetPart.Name or "ninguno",
-        RJR_AimPos and "abierta" or "cerrada"))
+    print(string.format("[Aim] remotes reescritos: %d | objetivo: %s | ventana: %s | hook: %s",
+        Aim.Rewrites,
+        Aim.Part and Aim.Part.Name or "ninguno",
+        Aim.On and "abierta" or "cerrada",
+        Aim.HookReady and "on" or "off"))
 end
 task.spawn(function()
     if _G.SilentAim then
         _G.RJR_AimInstall()
+    end
+    while task.wait(1) do
+        if (Aim.HookReady or Aim.MouseReady) and not Aim.On and os.clock() - Aim.LastAt > 3 then
+            RJR_UninstallAimHook()
+        end
     end
 end)
 end
@@ -6773,8 +7203,8 @@ local function GetCraftData()
     end
     return nil, nil
 end
-local function CheckCraftRecipe(r, Etc, Prog, UseScrollLookup)
-    if UseScrollLookup then
+local function CheckCraftRecipe(r, Etc, Prog)
+    do
         for k, v in pairs(r.ProgressionRequirement or {}) do
             local current = CraftQualityList.Lookup(Prog, k) or 0
             local required = tonumber(v) or 0
@@ -6793,19 +7223,6 @@ local function CheckCraftRecipe(r, Etc, Prog, UseScrollLookup)
         end
         return true
     end
-    for k, v in pairs(r.ProgressionRequirement or {}) do
-        if (Prog[k] or 0) < v then
-            return false, TranslateStatus("Falta progreso " .. k .. " (" .. (Prog[k] or 0) .. "/" .. v .. ")")
-        end
-    end
-    for k, v in pairs(r.Ingredients or {}) do
-        if type(k) == "string" then
-            if (Etc[k] or 0) < v then
-                return false, TranslateStatus("Falta " .. k .. " (" .. (Etc[k] or 0) .. "/" .. v .. ")")
-            end
-        end
-    end
-    return true
 end
 function TryCraft(key)
     local RF = RS.Modules and RS.Modules:FindFirstChild("Net") and RS.Modules.Net:FindFirstChild("RF/Craft")
@@ -6834,8 +7251,9 @@ task.spawn(function()
                         return
                     end
                     local target
+                    local QKey = CraftQualityList.GetKey(Q)
                     for _, c in ipairs(CraftQualityList) do
-                        if c.Label == Q then
+                        if c.Label == Q or c.Key == QKey then
                             target = c
                             break
                         end
@@ -6848,7 +7266,7 @@ task.spawn(function()
                         CraftStatus = TranslateStatus("Receta no encontrada: " .. target.Key)
                         return
                     end
-                    local okC, miss = CheckCraftRecipe(r, Etc, Prog)
+                    local okC, miss = CheckCraftRecipe(r, Etc, CraftQualityList.GetProgressView(Prog, Etc))
                     if okC then
                         TryCraft(target.Key)
                         CraftStatus = TranslateStatus(target.Label .. ": fabricado")
@@ -6929,7 +7347,7 @@ function AutoUnlockMythicalStep()
         CraftStatus = TranslateStatus("Receta no encontrada: " .. craftKey)
         return
     end
-    local canCraft, missing = CheckCraftRecipe(recipe, Etc, CraftQualityList.GetProgressView(Prog, Etc), true)
+    local canCraft, missing = CheckCraftRecipe(recipe, Etc, CraftQualityList.GetProgressView(Prog, Etc))
     if not canCraft then
         CraftStatus = T("craft.unlock") .. ": " .. missing
         return
@@ -7004,6 +7422,32 @@ task.spawn(function()
     end
 end)
 task.spawn(function()
+    local OpenSince = nil
+    while task.wait(0.5) do
+        if _G.AutoCloseGachaUI then
+            pcall(function()
+                local ui = RS:FindFirstChild("Controllers") and RS.Controllers:FindFirstChild("UI")
+                local mod = ui and ui:FindFirstChild("Spinner")
+                if not mod then
+                    return
+                end
+                local spinner = require(mod)
+                if not spinner:IsOpen() then
+                    OpenSince = nil
+                    return
+                end
+                OpenSince = OpenSince or os.clock()
+                if os.clock() - OpenSince >= 1.5 then
+                    OpenSince = nil
+                    spinner:Close()
+                end
+            end)
+        else
+            OpenSince = nil
+        end
+    end
+end)
+task.spawn(function()
     while task.wait(1) do
         if _G.AutoStoreFruits and HRP then
             local containers = { LocalPlayer:FindFirstChild("Backpack"), LocalPlayer.Character }
@@ -7061,6 +7505,9 @@ local function NormalizeLanguage(value)
     return value
 end
 _G.Language = NormalizeLanguage(_G.Language) or "English"
+if getgenv and not _G.RJR_LangFromLoader then
+    getgenv().language = _G.Language
+end
 local Window = Fluent:CreateWindow({
     Title = "RJR Hub | Auto Leviathan",
     SubTitle = "by Kismile",
@@ -7350,9 +7797,8 @@ local TravelSection = Tabs.Status:AddSection(T("sec.travel"))
 SectionKeys[#SectionKeys + 1] = { element = TravelSection, key = "sec.travel" }
 TravelSection:AddInput("boat.speed", {
     Title = T("boat.speed"),
-    Description = T("boat.speed.desc"),
     Default = tostring(_G.BoatSpeed),
-    Placeholder = "250",
+    Placeholder = "180",
     Numeric = true,
     Finished = false,
     Callback = function(Value)
@@ -7365,9 +7811,8 @@ TravelSection:AddInput("boat.speed", {
 })
 TravelSection:AddInput("boat.height", {
     Title = T("boat.height"),
-    Description = T("boat.height.desc"),
     Default = tostring(_G.BoatHeight),
-    Placeholder = "150",
+    Placeholder = "100",
     Numeric = true,
     Finished = false,
     Callback = function(Value)
@@ -7381,9 +7826,8 @@ TravelSection:AddInput("boat.height", {
 })
 TravelSection:AddInput("player.tween.speed", {
     Title = T("player.tween.speed"),
-    Description = T("player.tween.speed.desc"),
     Default = tostring(_G.PlayerTweenSpeed),
-    Placeholder = "275",
+    Placeholder = "185",
     Numeric = true,
     Finished = false,
     Callback = function(Value)
@@ -7406,7 +7850,6 @@ ReturnModeDropdown = TravelSection:AddDropdown("return.mode", {
 })
 TravelSection:AddToggle("cruise.return", {
     Title = T("cruise.return"),
-    Description = T("cruise.return.desc"),
     Default = _G.CruiseReturn,
     Callback = function(State)
         _G.CruiseReturn = State
@@ -7427,31 +7870,95 @@ DestinationDropdown = MainSection:AddDropdown("destination", {
 })
 MainSection:AddToggle("ignite.lantern", {
     Title = T("ignite.lantern"),
-    Description = T("ignite.lantern.desc"),
     Default = _G.IgniteLantern,
     Callback = function(State)
         _G.IgniteLantern = State and true or false
         SaveConfig()
     end,
 })
-task.spawn(function()
-    while true do
-        if _G.IgniteLantern then
-            pcall(function()
-                local origin = workspace:FindFirstChild("_WorldOrigin")
-                local locations = origin and origin:FindFirstChild("Locations")
-                if locations and locations:FindFirstChild("Freezing Hydra Island") then
-                    local client = workspace:FindFirstChild("HydraIslandClient")
-                    local remote = client and client:FindFirstChild("RemoteFunction")
-                    if remote then remote:InvokeServer("Interacted") end
-                end
-            end)
-            task.wait(2)
-        else
-            task.wait(1)
+do
+    local function releaseLantern()
+        if NavigationOwner == "lantern" then
+            NavigationOwner = nil
+            ClearHover()
         end
     end
-end)
+    local function lanternEvent()
+        local origin = workspace:FindFirstChild("_WorldOrigin")
+        local locations = origin and origin:FindFirstChild("Locations")
+        return locations and locations:FindFirstChild("Freezing Hydra Island")
+    end
+    local function findUnlitLantern()
+        local map = workspace:FindFirstChild("Map")
+        local waterfall = map and map:FindFirstChild("Waterfall")
+        local island = waterfall and waterfall:FindFirstChild("IslandModel")
+        local dojo = island and island:FindFirstChild("DojoAddition")
+        local names = { Green = "RelicGreen", Red = "RelicRed", Yellow = "RelicYellow" }
+        for _, lantern in ipairs(dojo and dojo:GetChildren() or {}) do
+            local relic = names[lantern.Name] and lantern:FindFirstChild(names[lantern.Name])
+            local fire = relic and relic:FindFirstChild("RelicFire")
+            local attachment = fire and fire:FindFirstChild("Attachment")
+            local particle = attachment and attachment:FindFirstChild("Particle_1")
+            if particle and not particle.Enabled then
+                local prompt = lantern:FindFirstChildWhichIsA("ProximityPrompt", true)
+                local part = lantern.PrimaryPart or lantern:FindFirstChildWhichIsA("BasePart", true)
+                if prompt and part then return prompt, part end
+            end
+        end
+    end
+    local function lanternStep()
+        if not _G.IgniteLantern or not lanternEvent() or EnchantHandoff.requested then releaseLantern(); return end
+        if NavigationOwner and NavigationOwner ~= "lantern" then return end
+        local client = workspace:FindFirstChild("HydraIslandClient")
+        local remote = client and client:FindFirstChild("RemoteFunction")
+        if not remote then return end
+        local complete = remote:InvokeServer("Interacted")
+        if not _G.IgniteLantern or not lanternEvent() or EnchantHandoff.requested then releaseLantern(); return end
+        if NavigationOwner and NavigationOwner ~= "lantern" then return end
+        if complete then releaseLantern(); return end
+        local _, root, hum = GetCharacterParts()
+        if not root or not hum or hum.Health <= 0 then releaseLantern(); return end
+        if NavigationOwner ~= "lantern" then
+            NavigationOwner = "lantern"
+            if CurrentTween then pcall(function() CurrentTween:Cancel() end) end
+            ClearHover()
+            task.wait(0.2)
+        end
+        local function cancelled()
+            return not _G.IgniteLantern or not lanternEvent() or EnchantHandoff.requested or NavigationOwner ~= "lantern"
+        end
+        if cancelled() then releaseLantern(); return end
+        local destination = CFrame.new(5623.16259765625, 1207.139404296875, 913.849609375)
+        if (root.Position - destination.Position).Magnitude > 300 then
+            _tp(destination, cancelled, true)
+            return
+        end
+        local prompt, part = findUnlitLantern()
+        if not prompt then
+            pcall(function() LocalPlayer:RequestStreamAroundAsync(destination.Position, 2) end)
+            return
+        end
+        if (root.Position - part.Position).Magnitude > 8 then
+            _tp(part.CFrame, function() return cancelled() or not part.Parent end, true)
+            return
+        end
+        if cancelled() or not prompt.Parent or not prompt.Enabled then return end
+        if fireproximityprompt then
+            fireproximityprompt(prompt)
+        else
+            prompt:InputHoldBegin()
+            task.wait(math.max(prompt.HoldDuration, 0) + 0.1)
+            prompt:InputHoldEnd()
+        end
+    end
+    task.spawn(function()
+        while true do
+            local ok = pcall(lanternStep)
+            if not ok then releaseLantern() end
+            task.wait(_G.IgniteLantern and 0.5 or 1)
+        end
+    end)
+end
 _G.RJR_AutoFullToggle = {
     Lock = function()
         rjrAutoFullLocked = true
@@ -7498,7 +8005,6 @@ local AutoFullToggle = MainSection:AddToggle("auto.full", {
 })
 MainSection:AddToggle("solo.seafarm", {
     Title = T("solo.seafarm"),
-    Description = T("solo.seafarm.desc"),
     Default = _G.SoloSeaFarm,
     Callback = function(State)
         _G.SoloSeaFarm = State and true or false
@@ -7533,8 +8039,10 @@ MainSection:AddToggle("solo.seafarm", {
                 _G.RJR_StartBoatDeadMonitor()
             end
         else
+            local WasRunning = _G.AutoLeviathanFull
             StopTweenAll()
             _G.AutoLeviathanFull = false
+            NavigationOwner = nil
             _G.RJR_ResetMapNoclipState()
             StatusPrefix = ""
             StatusText = T("status.stopped")
@@ -7542,6 +8050,10 @@ MainSection:AddToggle("solo.seafarm", {
                 pcall(function()
                     _G.RJR_AutoFullToggle:Unlock()
                 end)
+            end
+            if WasRunning and AutoFullToggle then
+                pcall(function() AutoFullToggle:SetValue(false) end)
+                StatusText = T("status.stopped")
             end
         end
     end,
@@ -7594,18 +8106,27 @@ local StopButton = MainSection:AddButton({
     Callback = function()
         StopTweenAll()
         _G.AutoLeviathanFull = false
+        NavigationOwner = nil
         _G.RJR_ResetMapNoclipState()
         StatusPrefix = ""
         StatusText = T("status.stopped")
         if _G.SoloSeaFarm then
             _G.SoloSeaFarm = false
             SaveConfig()
+            pcall(function()
+                local SoloOpt = Fluent.Options and Fluent.Options["solo.seafarm"]
+                if SoloOpt and SoloOpt.Value then
+                    SoloOpt:SetValue(false)
+                end
+            end)
         end
         if _G.RJR_AutoFullToggle and _G.RJR_AutoFullToggle.Unlock then
             pcall(function()
                 _G.RJR_AutoFullToggle:Unlock()
             end)
         end
+        pcall(function() AutoFullToggle:SetValue(false) end)
+        StatusText = T("status.stopped")
         SendNotify(T("stop.btn"), T("status.stopped"))
     end,
 })
@@ -7676,7 +8197,6 @@ do
     })
     CombatSection:AddToggle("fruit.m1", {
         Title = T("fruit.m1"),
-        Description = T("fruit.m1.desc"),
         Default = _G.FruitM1,
         Callback = function(State)
             _G.FruitM1 = State and true or false
@@ -7685,7 +8205,6 @@ do
     })
     CombatSection:AddToggle("silent.aim", {
         Title = T("silent.aim"),
-        Description = T("silent.aim.desc"),
         Default = _G.SilentAim,
         Callback = function(State)
             _G.SilentAim = State
@@ -7703,7 +8222,6 @@ do
     })
     CombatSection:AddToggle("fast.attack", {
         Title = T("fast.attack"),
-        Description = T("fast.attack.desc"),
         Default = _G.FastAttack,
         Callback = function(State)
             _G.FastAttack = State
@@ -7712,7 +8230,6 @@ do
     })
     CombatSection:AddToggle("dragon.farm", {
         Title = T("dragon.farm"),
-        Description = T("dragon.farm.desc"),
         Default = _G.DragonGunFarm,
         Callback = function(State)
             _G.DragonGunFarm = State
@@ -7724,7 +8241,6 @@ do
     })
     CombatSection:AddToggle("dragon.leviathan", {
         Title = T("dragon.leviathan"),
-        Description = T("dragon.leviathan.desc"),
         Default = _G.DragonGunLeviathan,
         Callback = function(State)
             _G.DragonGunLeviathan = State
@@ -7736,7 +8252,6 @@ do
     })
     CombatSection:AddToggle("remove.fog", {
         Title = T("remove.fog"),
-        Description = T("remove.fog.desc"),
         Default = _G.RemoveFog,
         Callback = function(State)
             _G.RemoveFog = State
@@ -7777,7 +8292,6 @@ do
     SectionKeys[#SectionKeys + 1] = { element = PerfSection, key = "sec.performance" }
     PerfSection:AddToggle("auto.fast", {
         Title = T("auto.fast"),
-        Description = T("auto.fast.desc"),
         Default = _G.AutoFastMode,
         Callback = function(State)
             _G.AutoFastMode = State
@@ -7789,7 +8303,6 @@ do
     })
     PerfSection:AddToggle("fps.boost", {
         Title = T("fps.boost"),
-        Description = T("fps.boost.desc"),
         Default = _G.FPSBoost,
         Callback = function(State)
             _G.FPSBoost = State
@@ -7812,37 +8325,14 @@ do
     })
     HakiSection:AddToggle("auto.ken", {
         Title = T("auto.ken"),
-        Description = T("auto.ken.desc"),
         Default = _G.AutoKen,
         Callback = function(State)
             _G.AutoKen = State
             SaveConfig()
         end,
     })
-    local KenPara = HakiSection:AddParagraph({
-        Title = T("ken.status"),
-        Content = T("ken.status.off"),
-    })
-    ParagraphKeys[#ParagraphKeys + 1] = { element = KenPara, title = "ken.status" }
-    task.spawn(function()
-        local lastKen = nil
-        while task.wait(1) do
-            pcall(function()
-                local key, detail = "ken.status.off", ""
-                if _G.RJR_KenStatus then
-                    key, detail = _G.RJR_KenStatus()
-                end
-                local text = T(key or "ken.status.off") .. (detail or "")
-                if text ~= lastKen then
-                    lastKen = text
-                    KenPara:SetDesc(text)
-                end
-            end)
-        end
-    end)
     HakiSection:AddToggle("auto.v3", {
         Title = T("auto.v3"),
-        Description = T("auto.v3.desc"),
         Default = _G.AutoV3,
         Callback = function(State)
             _G.AutoV3 = State
@@ -7851,7 +8341,6 @@ do
     })
     HakiSection:AddToggle("auto.v4", {
         Title = T("auto.v4"),
-        Description = T("auto.v4.desc"),
         Default = _G.AutoV4,
         Callback = function(State)
             _G.AutoV4 = State
@@ -7916,6 +8405,15 @@ do
         Default = _G.AutoStoreFruits,
         Callback = function(State)
             _G.AutoStoreFruits = State
+            SaveConfig()
+        end,
+    })
+    Tabs.Extra:AddToggle("craft.closegacha", {
+        Title = T("craft.closegacha"),
+        Description = "",
+        Default = _G.AutoCloseGachaUI,
+        Callback = function(State)
+            _G.AutoCloseGachaUI = State
             SaveConfig()
         end,
     })
@@ -8278,7 +8776,7 @@ do
                 SetSpawnRunning = false
                 pcall(ClearHover)
                 if not ok then
-                    SetStatus("Tiki spawn setup error: " .. tostring(err))
+                    SetStatus("Error al fijar el punto de aparición en Tiki: " .. tostring(err))
                 end
             end)
         end,
@@ -8761,12 +9259,117 @@ do
         local ENCHANT_LOCK_TIMEOUT = 240
         local EnchantLockAt = 0
         local EnchantBeatAt = 0
+        local EnchantTr
+        do
+            local Static = {
+                ["未读取到附魔"] = { en = "No enchant read", es = "No se leyó ningún encantamiento", th = "อ่านค่าการเสริมพลังไม่ได้" },
+                ["没有可用神话卷轴，跳过本轮并归还主流程；等待卷轴可用"] = { en = "No Mythical Scroll available: skipping this round and returning control to the main flow; waiting for scrolls", es = "No hay pergaminos míticos disponibles: omito esta ronda y devuelvo el control al flujo principal; esperando pergaminos", th = "ไม่มีม้วนเทพนิยายที่ใช้ได้: ข้ามรอบนี้และคืนการควบคุมให้งานหลัก; รอม้วน" },
+                ["所选武器未升级，跳过自动附魔；等待武器可附魔"] = { en = "The selected weapon is not upgraded: skipping auto enchant; waiting until it can be enchanted", es = "El arma seleccionada no está mejorada: omito el encantamiento automático; esperando a que se pueda encantar", th = "อาวุธที่เลือกยังไม่ได้อัปเกรด: ข้ามการเสริมพลังอัตโนมัติ; รอจนกว่าจะเสริมพลังได้" },
+                ["读取不到武器附魔数据"] = { en = "Could not read the weapon's enchant data", es = "No se pudieron leer los datos de encantamiento del arma", th = "อ่านข้อมูลการเสริมพลังของอาวุธไม่ได้" },
+                ["等待主流程完成当前步骤并暂停"] = { en = "Waiting for the main flow to finish its current step and pause", es = "Esperando a que el flujo principal termine el paso actual y se pause", th = "รอให้งานหลักทำขั้นตอนปัจจุบันให้เสร็จแล้วหยุดชั่วคราว" },
+                ["附魔本轮已完成，返回船只/买船点后恢复主流程"] = { en = "Enchant round finished: returning to the boat or boat dealer, then resuming the main flow", es = "Ronda de encantamiento terminada: vuelvo al barco o al vendedor de barcos y reanudo el flujo principal", th = "เสริมพลังรอบนี้เสร็จแล้ว: กลับไปที่เรือหรือคนขายเรือ แล้วทำงานหลักต่อ" },
+                ["附魔本轮已完成，返程未确认；释放导航由主流程继续"] = { en = "Enchant round finished, return not confirmed; releasing navigation to the main flow", es = "Ronda de encantamiento terminada, regreso sin confirmar; libero la navegación para el flujo principal", th = "เสริมพลังรอบนี้เสร็จแล้ว แต่ยืนยันการกลับไม่ได้; ปล่อยการนำทางให้งานหลักทำต่อ" },
+                ["神话卷轴已用完，已归还主流程；等待重新达到10张卷轴及下一颗心脏"] = { en = "Mythical Scrolls used up, control returned to the main flow; waiting for 10 scrolls again and the next heart", es = "Pergaminos míticos agotados, control devuelto al flujo principal; esperando volver a tener 10 pergaminos y el siguiente corazón", th = "ม้วนเทพนิยายหมดแล้ว คืนการควบคุมให้งานหลัก; รอให้ครบ 10 ม้วนอีกครั้งและหัวใจดวงถัดไป" },
+                ["武器或目标已更改，点击刷新武器重新读取"] = { en = "Weapon or target changed; press Refresh Weapon List to read it again", es = "Cambió el arma o el objetivo; pulsa Actualizar lista de armas para volver a leer", th = "เปลี่ยนอาวุธหรือเป้าหมายแล้ว กดรีเฟรชรายการอาวุธเพื่ออ่านใหม่" },
+                ["点击刷新武器重新读取当前附魔"] = { en = "Press Refresh Weapon List to read the current enchant", es = "Pulsa Actualizar lista de armas para leer el encantamiento actual", th = "กดรีเฟรชรายการอาวุธเพื่ออ่านการเสริมพลังปัจจุบัน" },
+                ["已有目标附魔，点击刷新武器重新读取"] = { en = "Target enchant already present; press Refresh Weapon List to read it again", es = "Ya tiene un encantamiento objetivo; pulsa Actualizar lista de armas para volver a leer", th = "มีการเสริมพลังเป้าหมายแล้ว กดรีเฟรชรายการอาวุธเพื่ออ่านใหม่" },
+                ["正在读取所选武器的当前附魔"] = { en = "Reading the selected weapon's current enchant", es = "Leyendo el encantamiento actual del arma seleccionada", th = "กำลังอ่านการเสริมพลังปัจจุบันของอาวุธที่เลือก" },
+                ["未找到所选武器"] = { en = "Selected weapon not found", es = "No se encontró el arma seleccionada", th = "ไม่พบอาวุธที่เลือก" },
+                ["附魔条件暂不可读取，稍后重新检查"] = { en = "Enchant requirements can't be read right now; checking again later", es = "Ahora no se pueden leer los requisitos de encantamiento; lo compruebo más tarde", th = "ยังอ่านเงื่อนไขการเสริมพลังไม่ได้ จะตรวจอีกครั้งภายหลัง" },
+                ["读取当前附魔失败，点击刷新武器重试"] = { en = "Failed to read the current enchant; press Refresh Weapon List to retry", es = "No se pudo leer el encantamiento actual; pulsa Actualizar lista de armas para reintentar", th = "อ่านการเสริมพลังปัจจุบันไม่สำเร็จ กดรีเฟรชรายการอาวุธเพื่อลองใหม่" },
+                ["未命中目标，本轮附魔待继续"] = { en = "Target not hit; this enchant round will continue", es = "No salió el objetivo; esta ronda de encantamiento continuará", th = "ยังไม่ได้เป้าหมาย การเสริมพลังรอบนี้จะทำต่อ" },
+                ["未命中目标；等待10个神话卷轴及下一颗心脏"] = { en = "Target not hit; waiting for 10 Mythical Scrolls and the next heart", es = "No salió el objetivo; esperando 10 pergaminos míticos y el siguiente corazón", th = "ยังไม่ได้เป้าหมาย; รอม้วนเทพนิยาย 10 ม้วนและหัวใจดวงถัดไป" },
+                ["出发前读取武器失败"] = { en = "Failed to read the weapon before leaving", es = "No se pudo leer el arma antes de salir", th = "อ่านข้อมูลอาวุธก่อนออกเดินทางไม่สำเร็จ" },
+                ["主流程尚未完成暂停交接"] = { en = "The main flow has not finished handing over control", es = "El flujo principal aún no ha cedido el control", th = "งานหลักยังส่งต่อการควบคุมไม่เสร็จ" },
+                ["请先选择至少一个目标附魔"] = { en = "Select at least one target enchant first", es = "Primero elige al menos un encantamiento objetivo", th = "เลือกการเสริมพลังเป้าหมายอย่างน้อยหนึ่งอย่างก่อน" },
+                ["心脏已结算，前往龙爪贤者"] = { en = "Heart counted, heading to the enchant NPC", es = "Corazón contabilizado, voy al NPC de encantamiento", th = "นับหัวใจแล้ว กำลังไปหา NPC เสริมพลัง" },
+                ["附魔 remote 不可用"] = { en = "Enchant remote unavailable", es = "El remote de encantamiento no está disponible", th = "ใช้รีโมตเสริมพลังไม่ได้" },
+                ["读取卷轴库存失败"] = { en = "Failed to read the scroll inventory", es = "No se pudo leer el inventario de pergaminos", th = "อ่านจำนวนม้วนในคลังไม่สำเร็จ" },
+                ["无法确认卷轴是否耗尽"] = { en = "Could not confirm whether the scrolls are used up", es = "No se pudo confirmar si se agotaron los pergaminos", th = "ยืนยันไม่ได้ว่าม้วนหมดหรือยัง" },
+                ["附魔连续失败（卷轴未消耗）"] = { en = "Enchanting failed repeatedly (no scroll consumed)", es = "El encantamiento falló varias veces (no se gastó ningún pergamino)", th = "เสริมพลังล้มเหลวติดกัน (ม้วนไม่ถูกใช้)" },
+                ["已持有10个神话卷轴，等待下一颗心脏"] = { en = "Holding 10 Mythical Scrolls, waiting for the next heart", es = "Tienes 10 pergaminos míticos, esperando el siguiente corazón", th = "มีม้วนเทพนิยายครบ 10 ม้วนแล้ว รอหัวใจดวงถัดไป" },
+                ["等待神话卷轴达到10个"] = { en = "Waiting for 10 Mythical Scrolls", es = "Esperando a tener 10 pergaminos míticos", th = "รอให้ม้วนเทพนิยายครบ 10 ม้วน" },
+            }
+            local Patterns = {
+                { zh = "{1}；保留本轮，30秒后重试", en = "{1}; keeping this round, retrying in 30s", es = "{1}; conservo esta ronda, reintento en 30 s", th = "{1}; เก็บรอบนี้ไว้ ลองใหม่ใน 30 วินาที" },
+                { zh = "{1}；本轮待完成", en = "{1}; this round is still pending", es = "{1}; esta ronda queda pendiente", th = "{1}; รอบนี้ยังค้างอยู่" },
+                { zh = "已有目标附魔（{1}）；自动附魔暂停判定，点击刷新武器重新读取", en = "Target enchant already present ({1}); auto enchant paused, press Refresh Weapon List to read again", es = "Ya tiene un encantamiento objetivo ({1}); encantamiento automático en pausa, pulsa Actualizar lista de armas para volver a leer", th = "มีการเสริมพลังเป้าหมายแล้ว ({1}); หยุดเสริมพลังอัตโนมัติ กดรีเฟรชรายการอาวุธเพื่ออ่านใหม่" },
+                { zh = "所选武器 Grade {1}，神话卷轴需要 Grade ≥ {2}；等待武器可附魔", en = "The selected weapon is Grade {1}, but a Mythical Scroll needs Grade ≥ {2}; waiting until it can be enchanted", es = "El arma seleccionada es Grade {1} y el pergamino mítico necesita Grade ≥ {2}; esperando a que se pueda encantar", th = "อาวุธที่เลือกเป็น Grade {1} แต่ม้วนเทพนิยายต้องใช้ Grade ≥ {2}; รอจนกว่าจะเสริมพลังได้" },
+                { zh = "{1} 需要武器的 Grade ≥ {2}（当前 {3}），用了会毁武器", en = "{1} needs weapon Grade ≥ {2} (currently {3}); using it would ruin the weapon", es = "{1} necesita que el arma sea Grade ≥ {2} (ahora {3}); usarlo arruinaría el arma", th = "{1} ต้องใช้อาวุธ Grade ≥ {2} (ตอนนี้ {3}) ถ้าใช้จะทำให้อาวุธเสีย" },
+                { zh = "到不了龙爪贤者（{1} 次）", en = "Could not reach the enchant NPC ({1} tries)", es = "No pude llegar al NPC de encantamiento ({1} intentos)", th = "ไปไม่ถึง NPC เสริมพลัง ({1} ครั้ง)" },
+                { zh = "前往龙爪贤者失败，稍后重试 ({1}/{2})", en = "Failed to reach the enchant NPC, retrying soon ({1}/{2})", es = "No pude llegar al NPC de encantamiento, reintento pronto ({1}/{2})", th = "ไปหา NPC เสริมพลังไม่สำเร็จ จะลองใหม่ ({1}/{2})" },
+                { zh = "未找到所选武器，等待武器可用 ({1}/{2})", en = "Selected weapon not found, waiting for it ({1}/{2})", es = "No se encontró el arma seleccionada, esperando a que esté disponible ({1}/{2})", th = "ไม่พบอาวุธที่เลือก กำลังรอ ({1}/{2})" },
+                { zh = "未找到所选武器（{1}）", en = "Selected weapon not found ({1})", es = "No se encontró el arma seleccionada ({1})", th = "ไม่พบอาวุธที่เลือก ({1})" },
+                { zh = "读取武器附魔数据失败（{1} 次）", en = "Failed to read the weapon's enchant data ({1} times)", es = "No se pudieron leer los datos de encantamiento del arma ({1} veces)", th = "อ่านข้อมูลการเสริมพลังของอาวุธไม่สำเร็จ ({1} ครั้ง)" },
+                { zh = "读取武器附魔失败，重试中 ({1}/{2})", en = "Failed to read the weapon's enchant, retrying ({1}/{2})", es = "No se pudo leer el encantamiento del arma, reintentando ({1}/{2})", th = "อ่านการเสริมพลังของอาวุธไม่สำเร็จ กำลังลองใหม่ ({1}/{2})" },
+                { zh = "正在使用神话卷轴附魔 {1}", en = "Enchanting {1} with a Mythical Scroll", es = "Encantando {1} con un pergamino mítico", th = "กำลังเสริมพลัง {1} ด้วยม้วนเทพนิยาย" },
+                { zh = "附魔请求返回错误: {1}; {2}", en = "Enchant request returned an error: {1}; {2}", es = "La solicitud de encantamiento devolvió un error: {1}; {2}", th = "คำขอเสริมพลังส่งข้อผิดพลาดกลับมา: {1}; {2}" },
+                { zh = "附魔请求失败且卷轴未消耗，稍后重试 ({1}/{2})", en = "Enchant request failed and no scroll was consumed, retrying soon ({1}/{2})", es = "La solicitud falló y no se gastó el pergamino, reintento pronto ({1}/{2})", th = "คำขอเสริมพลังล้มเหลวและม้วนไม่ถูกใช้ จะลองใหม่ ({1}/{2})" },
+                { zh = "服务器尚未确认消耗卷轴，稍后重试 ({1}/{2})", en = "The server has not confirmed the scroll was consumed, retrying soon ({1}/{2})", es = "El servidor aún no confirmó el gasto del pergamino, reintento pronto ({1}/{2})", th = "เซิร์ฟเวอร์ยังไม่ยืนยันว่าใช้ม้วนแล้ว จะลองใหม่ ({1}/{2})" },
+                { zh = "附魔流程出错: {1}", en = "Enchant flow error: {1}", es = "Error en el encantamiento: {1}", th = "ขั้นตอนเสริมพลังผิดพลาด: {1}" },
+                { zh = "附魔流程超时（{1} 秒无进展）", en = "Enchant flow timed out (no progress for {1}s)", es = "El encantamiento agotó el tiempo ({1} s sin avances)", th = "ขั้นตอนเสริมพลังหมดเวลา (ไม่มีความคืบหน้า {1} วินาที)" },
+                { zh = "导航正被占用（{1}）", en = "Navigation is busy ({1})", es = "La navegación está ocupada ({1})", th = "การนำทางกำลังถูกใช้งาน ({1})" },
+                { zh = "没有{1}", en = "No {1}", es = "No tienes {1}", th = "ไม่มี {1}" },
+            }
+            local function Esc(s)
+                return (s:gsub("([%^%$%(%)%%%.%[%]%*%+%-%?])", "%%%1"))
+            end
+            for _, item in ipairs(Patterns) do
+                local parts, i = {}, 1
+                while true do
+                    local a, b = item.zh:find("{%d+}", i)
+                    if not a then
+                        parts[#parts + 1] = item.zh:sub(i)
+                        break
+                    end
+                    parts[#parts + 1] = item.zh:sub(i, a - 1)
+                    i = b + 1
+                end
+                local pat = "^" .. Esc(parts[1])
+                for k = 2, #parts do
+                    pat = pat .. "(.-)" .. Esc(parts[k])
+                end
+                item.pat = pat .. "$"
+            end
+            EnchantTr = function(text, depth)
+                if type(text) ~= "string" or text == "" then
+                    return text
+                end
+                local code = (_G.RJR_LanguageCode and _G.RJR_LanguageCode()) or "en"
+                if code == "zh" then
+                    return text
+                end
+                local entry = Static[text]
+                if entry then
+                    return entry[code] or entry.en
+                end
+                depth = depth or 0
+                if depth > 3 then
+                    return text
+                end
+                for _, item in ipairs(Patterns) do
+                    local caps = { text:match(item.pat) }
+                    if caps[1] ~= nil then
+                        local out = item[code] or item.en
+                        for k = 1, #caps do
+                            local v = EnchantTr(caps[k], depth + 1)
+                            out = out:gsub("{" .. k .. "}", function()
+                                return v
+                            end)
+                        end
+                        return out
+                    end
+                end
+                return text
+            end
+        end
+        EnchantView.Tr = EnchantTr
         local function SetEnchantStatus(text)
             EnchantView.Status = tostring(text)
             if EnchantView.Refresh then pcall(EnchantView.Refresh) end
             pcall(function()
                 if _G.RJR_EnchantStatusPara then
-                    _G.RJR_EnchantStatusPara:SetDesc(tostring(text))
+                    _G.RJR_EnchantStatusPara:SetDesc(EnchantTr(tostring(text)))
                 end
             end)
         end
@@ -9091,7 +9694,7 @@ do
         EnchantView.Note = function()
             return "Mythical Scroll: " .. tostring(EnchantView.Scrolls or "?")
                 .. " | #" .. tostring(EnchantView.Rolls) .. "\n"
-                .. (EnchantView.LastOutcome and (EnchantView.LastOutcome .. "\n") or "") .. EnchantView.Status
+                .. (EnchantView.LastOutcome and (EnchantTr(EnchantView.LastOutcome) .. "\n") or "") .. EnchantTr(EnchantView.Status)
         end
         EnchantView.Show = function(weaponName, modifiers)
             EnchantView.Serial += 1
@@ -9210,7 +9813,7 @@ do
             table.sort(main)
             table.sort(minor)
             local headline = #main > 0 and table.concat(main, " · ")
-                or (type(modifiers) == "table" and "—" or tostring(resultText))
+                or (type(modifiers) == "table" and "—" or EnchantTr(tostring(resultText)))
             local colors = {burning=0xFF8C00, rot=0x32CD32, storm=0x153E90,
                 frozen=0x87CEFA, reaper=0xE53935, thief=0x9B59B6}
             local color = 0xB388FF
@@ -9998,6 +10601,15 @@ ApplyLanguage = function()
     pcall(function()
         if _G.RJR_RefreshStatus then
             _G.RJR_RefreshStatus()
+        end
+    end)
+    pcall(function()
+        local V = _G.RJR_EnchantViewer
+        if V and V.Tr and _G.RJR_EnchantStatusPara and V.Status and V.Status ~= "" then
+            _G.RJR_EnchantStatusPara:SetDesc(V.Tr(V.Status))
+        end
+        if V and V.Refresh then
+            V.Refresh()
         end
     end)
 end
